@@ -1,0 +1,8 @@
+My Cloud Server 0.5.9 — Web Path Fix
+
+- Fixed web asset discovery for source runs and PyInstaller one-file EXE.
+- Searches _MEIPASS/web, cloud_server.py folder/web, executable folder/web and current folder/web.
+- Uses the same resolved web directory for index.html, service worker and UI/PWA icons.
+- Logs all checked locations when web assets cannot be found.
+- Updated server-reported APP_VERSION to 0.5.9.
+- Preserved the 0.5.8 legacy wallpaper implementation and existing IndexedDB storage.

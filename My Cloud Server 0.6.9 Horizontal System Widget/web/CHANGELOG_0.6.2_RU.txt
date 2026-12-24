@@ -1,0 +1,8 @@
+My Cloud Server 0.6.2 — Dashboard Polish
+
+- Replaced the plain online status dot with the Wi-Fi icon.
+- Added an eighth lower dashboard widget: shared recycle-bin overview.
+- Recycle-bin widget shows the number of items, retention period and up to three
+  recently deleted item names with the deleting user's display name.
+- Added a shortcut button to open the full shared recycle bin.
+- Preserved the existing 0.6.1 dashboard, matte styling and 0.6.0 features.

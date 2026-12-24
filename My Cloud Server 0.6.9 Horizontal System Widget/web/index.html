@@ -1,0 +1,1456 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="My Cloud">
+  <link rel="manifest" id="appManifest" href="/manifest.webmanifest">
+  <link rel="icon" id="appFavicon" type="image/png" href="/branding/icon.png?size=192">
+  <link rel="apple-touch-icon" id="appAppleTouchIcon" href="/branding/icon.png?size=180">
+  <meta name="theme-color" content="#09090b">
+  <title>My Cloud Server</title>
+  <style>
+    :root{color-scheme:dark;--bg:#09090b;--sidebar:#0e0e11;--panel:#141418;--panel2:#1a1a20;--line:#282830;--text:#f4f4f5;--muted:#9999a4;--accent:#8b5cf6;--accent-foreground:#ffffff;--good:#22c55e;--bad:#ef4444;--warn:#f59e0b;--radius:15px}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:calc(14px * var(--font-scale, 1))/1.5 Inter,"Segoe UI",system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+    .hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:calc(12px * var(--font-scale, 1))}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.accent{color:var(--accent)}
+    .auth-wrap{min-height:100vh;display:grid;place-items:center;padding:24px}.auth-card{width:min(430px,100%);background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:0 24px 80px #0008}.brand{display:flex;align-items:center;gap:12px;font-size:calc(19px * var(--font-scale, 1));font-weight:700;letter-spacing:-.4px}.brand-icon{width:42px;height:42px;border-radius:13px;background:#000;display:grid;place-items:center;overflow:hidden;flex:none}.brand-icon-img{width:100%;height:100%;display:block;object-fit:cover;border-radius:inherit}.auth-card h1{font-size:calc(23px * var(--font-scale, 1));margin:28px 0 6px;letter-spacing:-.6px}.auth-card p{color:var(--muted);margin:0 0 22px}.field{display:grid;gap:7px;margin:14px 0}.field label{font-size:calc(12px * var(--font-scale, 1));color:#b9b9c2}.input{width:100%;background:#0d0d11;border:1px solid var(--line);border-radius:10px;padding:12px 13px;color:var(--text);outline:none}.input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}.hint{color:var(--muted);font-size:calc(12px * var(--font-scale, 1))}.error{color:#ff8585;font-size:calc(12px * var(--font-scale, 1));min-height:18px;margin-top:8px}
+    .btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:9px 13px;transition:.15s;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn:hover{border-color:#555560;transform:translateY(-1px)}.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-foreground)!important;font-weight:700}.btn.ghost{background:transparent}.btn.danger{color:#ff9b9b;border-color:#5a3030;background:#211313}.btn:disabled{opacity:.5;cursor:wait;transform:none}.btn.full{width:100%;padding:12px}.icon{width:18px;height:18px;display:inline-block;flex:none}
+    .app{min-height:100vh;display:grid;grid-template-columns:244px minmax(0,1fr)}.sidebar{background:var(--sidebar);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:24px;min-height:100vh}.side-brand{padding:0 10px}.nav-label{font-size:calc(10px * var(--font-scale, 1));text-transform:uppercase;letter-spacing:1.2px;color:#666671;padding:0 12px;margin:0 0 7px}.nav{display:grid;gap:4px}.nav button{display:flex;gap:12px;align-items:center;width:100%;border:0;background:transparent;color:#aaaab4;padding:11px 12px;border-radius:10px;text-align:left}.nav button:hover{background:#1b1b20;color:white}.nav button.active{background:color-mix(in srgb,var(--accent) 14%,#16161c);color:var(--text)}.nav button.active .nav-ico{color:var(--accent)}.nav-ico{width:18px;text-align:center;font-size:calc(16px * var(--font-scale, 1))}.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding:15px 10px 0}.connection{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:calc(12px * var(--font-scale, 1))}.dot{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 12px #22c55e55}
+    .main{min-width:0}.topbar{height:74px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;background:#09090beF;backdrop-filter:blur(16px);z-index:5}.page-title{font-size:calc(17px * var(--font-scale, 1));font-weight:650}.top-actions{display:flex;align-items:center;gap:10px}.avatar{width:34px;height:34px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;color:var(--accent);font-weight:700}.content{max-width:1450px;margin:0 auto;padding:30px 32px 50px}.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px}.section-head h1{font-size:calc(25px * var(--font-scale, 1));letter-spacing:-.8px;margin:0 0 4px}.section-head p{margin:0;color:var(--muted)}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0;overflow:visible}.stat-label{color:var(--muted);font-size:calc(12px * var(--font-scale, 1));display:flex;align-items:center;gap:8px}.stat-value{font-size:calc(27px * var(--font-scale, 1));font-weight:680;letter-spacing:-.8px;margin:10px 0 2px}.stat-foot{font-size:calc(11px * var(--font-scale, 1));color:var(--muted)}.stat-icon{margin-left:auto;color:var(--accent);font-size:calc(18px * var(--font-scale, 1))}.two-col{grid-template-columns:minmax(0,1.35fr) minmax(280px,.8fr)}.card-title{font-size:calc(14px * var(--font-scale, 1));font-weight:650;margin-bottom:15px;display:flex;align-items:center;justify-content:space-between;gap:12px}.progress{height:8px;border-radius:20px;background:#28282f;overflow:hidden}.progress>span{display:block;height:100%;border-radius:20px;background:var(--accent);width:0;transition:width .25s}.progress-row{display:flex;justify-content:space-between;color:var(--muted);font-size:calc(12px * var(--font-scale, 1));margin:9px 0 7px}.storage-line{margin:17px 0}.root-name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.root-path{font-size:calc(11px * var(--font-scale, 1));color:var(--muted);overflow-wrap:anywhere;margin-top:3px}.root-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.root-amount{font-size:calc(12px * var(--font-scale, 1));color:var(--muted);white-space:nowrap}.activity{display:grid;gap:0}.activity-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #25252b}.activity-row:first-child{border-top:0}.activity-name{font-size:calc(12px * var(--font-scale, 1));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.activity-meta{font-size:calc(11px * var(--font-scale, 1));color:var(--muted);white-space:nowrap}
+    .toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:14px}.select{background:#101014;border:1px solid var(--line);border-radius:9px;padding:9px 12px;color:var(--text);min-width:210px;max-width:100%}.breadcrumb{font-size:calc(12px * var(--font-scale, 1));color:var(--muted);margin:8px 0 14px;overflow-wrap:anywhere}.breadcrumb button{border:0;background:none;color:var(--accent);padding:0}.table-wrap{overflow:auto}.file-table{width:100%;border-collapse:collapse;min-width:590px}.file-table th{text-align:left;color:#777782;font-size:calc(11px * var(--font-scale, 1));font-weight:550;padding:12px 10px;border-bottom:1px solid var(--line)}.file-table td{padding:12px 10px;border-bottom:1px solid #222228;font-size:calc(12px * var(--font-scale, 1))}.file-table tr:last-child td{border-bottom:0}.file-row:hover{background:#1b1b20}.file-name{display:flex;align-items:center;gap:10px;min-width:220px}.file-symbol{width:30px;height:30px;background:#202027;border-radius:8px;display:grid;place-items:center;color:var(--accent)}.file-name button{background:none;border:0;color:var(--text);padding:0;text-align:left}.file-name button:hover{color:var(--accent)}.row-actions{display:flex;gap:6px;justify-content:flex-end}.mini-btn{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:7px;padding:5px 8px;font-size:calc(11px * var(--font-scale, 1))}.mini-btn:hover{color:var(--text);border-color:var(--accent)}.empty{text-align:center;padding:38px;color:var(--muted)}.storage-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.settings-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.color-row{display:flex;gap:10px;align-items:center}.color-input{width:48px;height:42px;padding:3px;background:#101014;border:1px solid var(--line);border-radius:9px}.hex-input{max-width:150px}.swatches{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.swatch{width:28px;height:28px;border-radius:50%;border:2px solid #4a4a50;cursor:pointer}.swatch.selected{outline:2px solid white;outline-offset:2px}.notice{border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));background:color-mix(in srgb,var(--accent) 9%,var(--panel));border-radius:12px;padding:13px;color:#d7d0e8;font-size:calc(12px * var(--font-scale, 1))}.toast{position:fixed;bottom:22px;right:22px;background:#202027;border:1px solid var(--line);box-shadow:0 12px 35px #0008;border-radius:11px;padding:12px 16px;z-index:20;max-width:min(420px,calc(100vw - 40px));font-size:calc(12px * var(--font-scale, 1))}.mobile-menu{display:none}
+    .file-symbol{position:relative;width:42px;height:42px;overflow:hidden;flex:none;border-radius:10px;background:#202027;display:grid;place-items:center;color:var(--accent);font-size:calc(19px * var(--font-scale, 1))}
+    .file-thumb{grid-area:1/1;width:100%;height:100%;display:block;object-fit:cover;background:#202027;position:absolute;inset:0;z-index:1}
+    .file-open{display:flex;align-items:center;gap:11px;min-width:0;background:none;border:0;color:var(--text);padding:0;text-align:left;width:100%;max-width:100%}.folder-open .file-label{min-width:0;flex:1}
+    .file-open:hover .file-label{color:var(--accent)}.file-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:460px}
+    .file-kind-hint{display:block;color:var(--muted);font-size:calc(10px * var(--font-scale, 1));margin-top:2px}
+    .preview-modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;padding-top:max(20px,env(safe-area-inset-top));padding-bottom:max(20px,env(safe-area-inset-bottom))}
+    .preview-backdrop{position:absolute;inset:0;background:#000c;backdrop-filter:blur(8px)}
+    .preview-card{position:relative;width:min(940px,100%);max-height:min(88vh,900px);display:flex;flex-direction:column;background:#111116;border:1px solid #34343d;border-radius:18px;overflow:hidden;box-shadow:0 25px 100px #000b}
+    .preview-head{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);min-width:0}
+    .preview-title{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+    .preview-body{min-height:180px;max-height:calc(88vh - 60px);padding:14px;display:grid;place-items:center;overflow:auto}
+    .preview-image{display:block;max-width:100%;max-height:calc(88vh - 100px);object-fit:contain;border-radius:8px}
+    .preview-media{width:min(100%,780px);max-height:calc(88vh - 100px);border-radius:10px;background:#050505}
+    .preview-pdf{width:100%;height:min(78vh,780px);border:0;background:#fff;border-radius:8px}
+    .folder-dialog-card{width:min(440px,100%);max-height:min(90vh,560px)}
+    .folder-form{display:grid;gap:14px;padding:18px}
+    .folder-form label{font-size:calc(12px * var(--font-scale, 1));font-weight:650;color:var(--muted)}
+    .folder-form .input{width:100%;min-height:48px;font-size:calc(15px * var(--font-scale, 1))}
+    .folder-error{min-height:18px;color:#FCA5A5;font-size:calc(12px * var(--font-scale, 1))}
+    .folder-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;padding-top:4px}
+    .folder-actions .btn{min-width:112px;min-height:44px}
+    @media(max-width:720px){.folder-dialog-card{width:100%}.folder-form{padding:16px}.folder-actions .btn{flex:1}}
+    .preview-audio-wrap{width:min(100%,560px);display:grid;gap:18px;justify-items:center;padding:28px}
+    .preview-cover{width:min(60vw,320px);aspect-ratio:1;object-fit:cover;border-radius:14px;background:#202027;box-shadow:0 15px 50px #0008}
+    .preview-audio-wrap audio{width:100%}
+    .file-symbol-fallback{grid-area:1/1;position:relative;z-index:0;font-size:calc(20px * var(--font-scale, 1));line-height:1}
+    .install-note{margin-top:14px}
+    @media(max-width:720px){
+      .app{padding-bottom:env(safe-area-inset-bottom)}.topbar{padding-top:env(safe-area-inset-top);height:calc(64px + env(safe-area-inset-top))}
+      .content{padding-left:13px;padding-right:13px}.file-table{min-width:500px}.file-name{min-width:190px}
+      .preview-modal{padding:10px;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}
+      .preview-card{max-height:92vh;border-radius:14px}.preview-body{max-height:calc(92vh - 58px);padding:10px}
+      .preview-image{max-height:calc(92vh - 90px)}.preview-media{max-height:calc(92vh - 90px)}
+      .preview-pdf{height:78vh}.file-label{max-width:240px}
+    }
+    @media(display-mode:standalone){html,body{min-height:100%;overscroll-behavior-y:contain}.topbar{top:0}}
+
+    /* User appearance presets; variables are applied from the saved server profile. */
+    html[data-background="amoled"]{--bg:#050506;--sidebar:#0a0a0d;--panel:#111115;--panel2:#19191f;--line:#26262e}
+    html[data-background="dark"]{--bg:#09090b;--sidebar:#0e0e11;--panel:#141418;--panel2:#1a1a20;--line:#282830}
+    html[data-background="graphite"]{--bg:#111318;--sidebar:#151820;--panel:#1b2029;--panel2:#242a35;--line:#333b48}
+    html[data-density="compact"] .card{padding:13px}
+    html[data-density="compact"] .file-table td{padding-top:7px;padding-bottom:7px}
+    html[data-density="compact"] .nav button{padding-top:8px;padding-bottom:8px}
+    html[data-density="spacious"] .card{padding:23px}
+    html[data-density="spacious"] .file-table td{padding-top:16px;padding-bottom:16px}
+    html[data-density="spacious"] .nav button{padding-top:14px;padding-bottom:14px}
+    html[data-font-size="small"]{--font-scale:.90}
+    html[data-font-size="normal"]{--font-scale:1}
+    html[data-font-size="large"]{--font-scale:1.16}
+    html[data-radius="sharp"]{--radius:7px;--control-radius:6px}
+    html[data-radius="soft"]{--radius:15px;--control-radius:10px}
+    html[data-radius="round"]{--radius:22px;--control-radius:15px}
+    html[data-radius] .card,.auth-card,.preview-card{border-radius:var(--radius)}
+    html[data-radius] .btn,.input,.select,.mini-btn,.notice{border-radius:var(--control-radius)}
+    .file-table.cards-mode{display:block;min-width:0;width:100%}
+    .file-table.cards-mode thead{display:none}
+    .file-table.cards-mode tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:11px}
+    .file-table.cards-mode tr{display:flex;flex-direction:column;min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:10px}
+    .file-table.cards-mode td{display:block;border:0;padding:5px 2px;min-width:0}
+    .file-table.cards-mode td:first-child{width:100%}
+    .file-table.cards-mode .file-name{min-width:0;width:100%}
+    .file-table.cards-mode .file-open{display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%;min-width:0;white-space:normal}
+    .file-table.cards-mode .folder-open{cursor:pointer;text-align:left}
+    .file-table.cards-mode .folder-open .file-label{display:block;width:100%;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+    .file-table.cards-mode .file-symbol{width:100%;height:auto;aspect-ratio:1;border-radius:var(--radius);display:grid;place-items:center;text-align:center}
+    .file-table.cards-mode .file-thumb{object-fit:cover}
+    .file-table.cards-mode .file-label{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+    .file-table.cards-mode td:nth-child(2),.file-table.cards-mode td:nth-child(3){font-size:calc(11px * var(--font-scale, 1));color:var(--muted)}
+    .file-table.cards-mode .row-actions{justify-content:flex-start}
+    .file-table.cards-mode .empty{grid-column:1/-1}
+    .appearance-group{display:grid;gap:8px;margin:17px 0}
+    .appearance-group>label{font-size:calc(12px * var(--font-scale, 1));color:#b9b9c2;font-weight:600}
+    .appearance-select{width:100%;background:#101014;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--text)}
+    .appearance-preview{display:flex;gap:8px;align-items:center;margin-top:14px;padding:12px;background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius)}
+    .preview-dot{width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}.brand-preview-icon{width:58px;height:58px;object-fit:cover;border-radius:12px;background:#000;flex:none;border:1px solid #25252b}
+    @media(max-width:1050px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:1fr}.settings-grid{grid-template-columns:1fr}}
+    @media(max-width:720px){.app{grid-template-columns:1fr}.sidebar{position:fixed;z-index:12;left:-260px;top:0;width:244px;transition:left .2s;box-shadow:20px 0 70px #0009}.sidebar.open{left:0}.topbar{padding:0 16px;height:64px}.mobile-menu{display:inline-flex}.content{padding:22px 15px 40px}.stats{gap:10px}.card{padding:14px}.stat-value{font-size:calc(22px * var(--font-scale, 1))}.section-head{align-items:flex-start;flex-direction:column}.storage-cards{grid-template-columns:1fr}.auth-card{padding:23px}.top-actions .hide-mobile{display:none}}
+
+
+    /* Liquid Glass material — true backdrop blur where the browser supports it,
+       with a solid dark fallback for older browsers and reduced-transparency setups. */
+    :root{
+      --glass-surface:rgba(22,22,29,.62);
+      --glass-surface-strong:rgba(18,18,24,.82);
+      --glass-stroke:rgba(255,255,255,.13);
+      --glass-highlight:rgba(255,255,255,.075);
+      --glass-shadow:0 18px 55px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.10), inset 0 -1px 0 rgba(255,255,255,.025);
+      --glass-blur:16px;
+    }
+    html,body{background:#050506}
+    body{isolation:isolate;position:relative;background:radial-gradient(760px 480px at 92% -8%,color-mix(in srgb,var(--accent) 11%,transparent),transparent 72%),#050506}
+    /* Keep the same ambient accent glow without two fixed, continuously blurred layers. */
+    body::before,body::after{content:none!important;display:none!important}
+    .sidebar,.topbar,.card,.auth-card,.preview-card,.toast,.appearance-preview,.notice,
+    .file-table.cards-mode tr,.storage-panel,.storage-card{
+      background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018) 42%,rgba(255,255,255,.025)),var(--glass-surface);
+      border-color:var(--glass-stroke);
+      box-shadow:var(--glass-shadow);
+      -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(155%);
+      backdrop-filter:blur(var(--glass-blur)) saturate(155%);
+    }
+    .sidebar{background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.012) 38%),rgba(12,12,17,.76);border-right-color:rgba(255,255,255,.12)}
+    .topbar{background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.012)),rgba(7,7,10,.72);border-bottom-color:rgba(255,255,255,.12)}
+    .card,.auth-card,.preview-card{position:relative}.auth-card,.preview-card{overflow:hidden}
+    .card::before,.auth-card::before,.preview-card::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.24),transparent);pointer-events:none}
+    .card{background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.012) 46%),rgba(20,20,27,.64)}
+    .auth-card{background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.018) 48%),rgba(17,17,23,.78);border-color:rgba(255,255,255,.16)}
+    .preview-card{background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 42%),rgba(14,14,20,.88);border-color:rgba(255,255,255,.18)}
+    .preview-head{background:rgba(255,255,255,.035);border-bottom-color:rgba(255,255,255,.10)}
+    /* Liquid Glass: layered translucent materials with subtle edge refraction. */
+    .sidebar,.topbar,.card,.auth-card,.preview-card,.toast,.appearance-preview,.notice{
+      -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(175%);
+      backdrop-filter:blur(var(--glass-blur)) saturate(175%);
+      background-clip:padding-box;
+    }
+    .card,.auth-card,.preview-card,.appearance-preview{
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow:0 20px 58px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.13),inset 0 -1px 0 rgba(255,255,255,.035);
+    }
+    /* Small controls use translucent highlights instead of individual GPU blur surfaces. */
+    .btn,.nav button,.mini-btn,.select,.input{
+      -webkit-backdrop-filter:none;
+      backdrop-filter:none;
+    }
+    .file-symbol{box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 6px 18px rgba(0,0,0,.25)}
+    .btn,.input,.select,.appearance-select,.color-input,.mini-btn,.swatch,.avatar,.file-symbol{
+      border-color:rgba(255,255,255,.14);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 4px 14px rgba(0,0,0,.14);
+    }
+    .btn{background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.025)),rgba(35,35,44,.68)}
+    .btn:hover{border-color:color-mix(in srgb,var(--accent) 62%,white);box-shadow:0 8px 24px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.18)}
+    .btn.primary{color:var(--accent-foreground)!important;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 88%,white),color-mix(in srgb,var(--accent) 78%,#09090b));border-color:color-mix(in srgb,var(--accent) 75%,white);box-shadow:0 8px 25px color-mix(in srgb,var(--accent) 25%,transparent),inset 0 1px 0 rgba(255,255,255,.25);text-shadow:none}
+    .btn.primary:hover{box-shadow:0 10px 30px color-mix(in srgb,var(--accent) 32%,transparent),inset 0 1px 0 rgba(255,255,255,.32)}
+    .btn.ghost{background:rgba(255,255,255,.025)}
+    .input,.select,.appearance-select,.color-input{background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012)),rgba(8,8,12,.72);-webkit-backdrop-filter:none;backdrop-filter:none}
+    .nav button.active{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 20%,rgba(255,255,255,.08)),rgba(255,255,255,.025));border:1px solid color-mix(in srgb,var(--accent) 27%,rgba(255,255,255,.14));box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+    .nav button:hover{background:rgba(255,255,255,.055)}
+    .file-symbol{background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.02)),rgba(29,29,38,.68)}
+    .file-table td{border-bottom-color:rgba(255,255,255,.07)}
+    .file-row:hover{background:rgba(255,255,255,.045)}
+    .file-table.cards-mode tr{background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.015)),rgba(20,20,28,.72)}
+    .appearance-preview{background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.02)),rgba(25,25,32,.65)}
+    .appearance-save-btn{display:flex!important;visibility:visible!important;opacity:1!important;width:100%;min-height:68px;margin-top:22px!important;padding:19px 24px!important;font-size:calc(16px * var(--font-scale, 1));font-weight:800;letter-spacing:.015em;border-radius:17px;border:1px solid color-mix(in srgb,var(--accent) 76%,white);color:var(--accent-foreground)!important;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 88%,white),color-mix(in srgb,var(--accent) 78%,#09090b));box-shadow:0 12px 32px color-mix(in srgb,var(--accent) 30%,transparent),inset 0 1px 0 rgba(255,255,255,.32);text-shadow:none;position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;cursor:pointer}
+    .appearance-save-btn:hover{filter:brightness(1.06);box-shadow:0 14px 36px color-mix(in srgb,var(--accent) 38%,transparent),inset 0 1px 0 rgba(255,255,255,.36)}
+    .appearance-save-btn:active{transform:scale(.985)}
+    .appearance-save-btn:focus-visible{outline:3px solid var(--accent-foreground);outline-offset:3px}
+    .btn.primary:disabled,.appearance-save-btn:disabled{color:var(--accent-foreground)!important;opacity:.72}
+    .toast{background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.025)),rgba(20,20,27,.86);border-color:rgba(255,255,255,.17)}
+    .avatar{background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 20%,rgba(255,255,255,.08)),rgba(255,255,255,.02)),rgba(23,23,30,.76);border-color:color-mix(in srgb,var(--accent) 30%,rgba(255,255,255,.18))}
+    .brand-icon{box-shadow:0 5px 20px color-mix(in srgb,var(--accent) 22%,transparent),0 0 0 1px rgba(255,255,255,.13)}
+    .swatch{transition:transform .16s ease,box-shadow .16s ease;border:2px solid rgba(255,255,255,.35)}
+    .swatch:hover{transform:scale(1.12)}
+    .preview-backdrop{background:rgba(0,0,0,.58);-webkit-backdrop-filter:blur(18px) saturate(125%);backdrop-filter:blur(18px) saturate(125%)}
+    .appearance-group{padding:2px 0}
+    .appearance-select{min-height:44px}
+    .color-input{min-width:52px;min-height:46px}
+    .mini-btn{background:rgba(255,255,255,.025)}
+    @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+      .sidebar,.topbar,.card,.auth-card,.preview-card,.toast,.appearance-preview,.notice,.file-table.cards-mode tr{background:#141418}
+      .btn,.input,.select,.appearance-select{background:#19191f}
+    }
+    @media(max-width:720px){
+      .sidebar{background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.018)),rgba(9,9,13,.92)}
+      .topbar{background:rgba(7,7,10,.80)}
+      :root{--glass-blur:11px}
+      .card{backdrop-filter:blur(11px) saturate(135%);-webkit-backdrop-filter:blur(11px) saturate(135%)}
+      .file-table.cards-mode tr{backdrop-filter:none;-webkit-backdrop-filter:none}
+      .appearance-save-btn{min-height:70px;font-size:calc(17px * var(--font-scale, 1));bottom:calc(14px + env(safe-area-inset-bottom));padding:20px 22px!important}
+    }
+    @media(prefers-reduced-motion:no-preference){
+      .card,.btn,.nav button,.file-table.cards-mode tr{transition:background .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease}
+      .card:hover{border-color:rgba(255,255,255,.18)}
+    }
+
+
+    /* 0.3.0: motion, account workspace, audit trail and uploader */
+    .admin-locked{display:none!important}
+    .page-view{transform-origin:50% 12%;will-change:opacity,transform}
+    .page-enter-forward{animation:pageEnterForward .34s cubic-bezier(.2,.8,.2,1) both}
+    .page-enter-back{animation:pageEnterBack .34s cubic-bezier(.2,.8,.2,1) both}
+    @keyframes pageEnterForward{from{opacity:0;transform:translate3d(24px,8px,0) scale(.992);filter:blur(3px)}to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+    @keyframes pageEnterBack{from{opacity:0;transform:translate3d(-24px,8px,0) scale(.992);filter:blur(3px)}to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+    .nav button{position:relative;overflow:hidden;transition:background .22s ease,color .22s ease,transform .22s ease,border-color .22s ease}
+    .nav button:active{transform:scale(.975)}.nav button.active:before{content:"";position:absolute;left:0;top:20%;bottom:20%;width:3px;border-radius:4px;background:var(--accent);box-shadow:0 0 14px color-mix(in srgb,var(--accent) 70%,transparent);animation:navGlow .28s ease both}
+    @keyframes navGlow{from{opacity:0;transform:scaleY(.2)}to{opacity:1;transform:scaleY(1)}}
+    .file-row{animation:fileRowIn .22s ease both;animation-delay:calc(min(var(--row-index,0),6)*9ms)}
+    @keyframes fileRowIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+    .card{transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
+    .card:hover{border-color:color-mix(in srgb,var(--accent) 20%,var(--line))}
+    .btn{transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s ease,background .18s ease,border-color .18s ease}
+    .btn:active,.mini-btn:active{transform:scale(.965)}
+    .avatar{background:color-mix(in srgb,var(--accent) 16%,var(--panel2));color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 8%,transparent)}
+    .activity-table td{vertical-align:middle}.activity-user{display:flex;align-items:center;gap:8px;min-width:120px}.user-dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 18%,var(--panel2));color:var(--accent);font-weight:800;flex:none}.role-pill,.status-pill{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:calc(10px * var(--font-scale, 1));color:var(--muted);white-space:nowrap}.role-pill.admin{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 38%,var(--line))}.status-pill.active{color:#5ee0a0;border-color:#1d6143;background:#10251c}.status-pill.off{color:#fca5a5;border-color:#633434;background:#251313}
+    .permission-item{display:grid;gap:4px;padding:13px 0;border-top:1px solid var(--line)}.permission-item:first-of-type{border-top:0}.permission-item strong{font-size:calc(13px * var(--font-scale, 1))}.permission-item span{font-size:calc(12px * var(--font-scale, 1));color:var(--muted)}
+    .file-tools .input{flex:1;min-width:180px}.file-tools .select{min-width:150px}.drop-zone{display:flex;align-items:center;justify-content:center;gap:13px;padding:14px;border:1px dashed color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:13px;background:color-mix(in srgb,var(--accent) 5%,transparent);margin:8px 0 14px;transition:background .2s,border-color .2s,transform .2s}.drop-zone small{display:block;color:var(--muted);font-size:calc(11px * var(--font-scale, 1))}.drop-zone-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 16%,var(--panel));color:var(--accent);font-size:calc(23px * var(--font-scale, 1))}.drop-zone.dragover{background:color-mix(in srgb,var(--accent) 14%,transparent);border-color:var(--accent);transform:scale(1.008)}
+    .upload-progress-wrap{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin:8px 0 12px;animation:pageEnterForward .2s ease both}.upload-progress-label{display:flex;justify-content:space-between;gap:12px;font-size:calc(11px * var(--font-scale, 1));margin-bottom:8px}.upload-progress-label span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.upload-progress{height:6px}.upload-progress>span{transition:width .12s linear}
+    @media(max-width:720px){.activity-table{min-width:650px}.file-tools{display:grid;grid-template-columns:1fr 1fr}.file-tools .input{grid-column:1/-1;width:100%}.drop-zone{padding:12px}.page-view{transform-origin:50% 0}}
+    @media(max-width:720px){
+      .sidebar,.topbar,.card,.auth-card,.preview-card,.toast,.appearance-preview,.notice{--glass-blur:11px}
+    }
+    @media(prefers-reduced-motion:reduce){.page-enter-forward,.page-enter-back,.file-row,.nav button.active:before{animation:none!important}.card,.btn,.nav button,.drop-zone{transition:none!important}}
+
+
+    .resource-panel{margin:0 0 18px}.resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.resource-item{padding:15px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.025);min-width:0}.resource-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:calc(12px * var(--font-scale, 1));margin-bottom:12px}.resource-head strong{font-size:calc(16px * var(--font-scale, 1));color:var(--accent);font-variant-numeric:tabular-nums}.resource-item small{display:block;color:var(--muted);font-size:calc(10px * var(--font-scale, 1));margin-top:8px}.network-values{display:flex;gap:14px;font-size:calc(13px * var(--font-scale, 1));font-weight:650;font-variant-numeric:tabular-nums}.metric-icon{color:var(--accent);font-size:calc(17px * var(--font-scale, 1))}.metric-image{width:20px;height:20px;object-fit:contain;vertical-align:middle;filter:brightness(0) invert(1);margin-right:5px}.stat-metric-image{width:19px;height:19px;flex:none;margin:0 6px 0 0}.stats .stat-label{display:flex;align-items:center;gap:0}.resource-item[draggable="true"]{cursor:default}.resource-item.is-dragging{opacity:.42;outline:1px dashed var(--accent)}.resource-grid{align-items:stretch}.resource-item .progress{height:6px}.file-symbol-fallback{font-size:calc(23px * var(--font-scale, 1))}.file-type-icon{display:block;width:72%;height:72%;margin-inline:auto;align-self:center;justify-self:center;object-fit:contain;filter:brightness(0) invert(1)}.file-symbol[data-kind="archive"] .file-symbol-fallback{font-size:calc(22px * var(--font-scale, 1))}.file-symbol[data-kind="disk_image"] .file-symbol-fallback{font-size:calc(24px * var(--font-scale, 1))}
+    @media(max-width:900px){.resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.resource-grid{grid-template-columns:1fr}}
+  
+    /* Appearance modes and secondary edge color. */
+    .card,.auth-card,.preview-card,.appearance-preview,.file-table.cards-mode tr,.resource-item{border-color:color-mix(in srgb,var(--secondary) 34%,var(--line))}
+    .btn:not(.primary),.input,.select,.appearance-select,.mini-btn,.file-symbol{border-color:color-mix(in srgb,var(--secondary) 28%,var(--line))}
+    .card:hover,.file-table.cards-mode tr:hover{border-color:color-mix(in srgb,var(--secondary) 70%,var(--accent));}
+    .nav button.active{outline:1px solid color-mix(in srgb,var(--secondary) 45%,transparent)}
+    html[data-style="classic"] body{background:var(--bg)}
+    html[data-style="classic"] .sidebar,html[data-style="classic"] .topbar,html[data-style="classic"] .card,html[data-style="classic"] .auth-card,html[data-style="classic"] .preview-card,html[data-style="classic"] .toast,html[data-style="classic"] .appearance-preview,html[data-style="classic"] .notice,html[data-style="classic"] .file-table.cards-mode tr{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 2px 8px rgba(0,0,0,.18);background:var(--panel);border-color:color-mix(in srgb,var(--secondary) 35%,var(--line))}
+    html[data-style="classic"] .sidebar{background:var(--sidebar)}html[data-style="classic"] .topbar{background:var(--sidebar)}html[data-style="classic"] .card::before,html[data-style="classic"] .auth-card::before,html[data-style="classic"] .preview-card::before{display:none}
+    html[data-style="minimal"] body{background:var(--bg)}
+    html[data-style="minimal"] .sidebar,html[data-style="minimal"] .topbar,html[data-style="minimal"] .card,html[data-style="minimal"] .auth-card,html[data-style="minimal"] .preview-card,html[data-style="minimal"] .toast,html[data-style="minimal"] .appearance-preview,html[data-style="minimal"] .notice,html[data-style="minimal"] .file-table.cards-mode tr{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;background:var(--panel);border-color:var(--line)}
+    html[data-style="minimal"] .sidebar{background:var(--sidebar)}html[data-style="minimal"] .topbar{background:var(--sidebar)}html[data-style="minimal"] .card::before,html[data-style="minimal"] .auth-card::before,html[data-style="minimal"] .preview-card::before{display:none}html[data-style="minimal"] *,html[data-style="minimal"] *::before,html[data-style="minimal"] *::after{transition-duration:.08s!important;animation-duration:.08s!important}
+
+    /* 0.4.1: complete appearance controls; these tokens override hard-coded glass strokes. */
+    :root{--user-text:#F4F4F5;--text:var(--user-text);--muted:color-mix(in srgb,var(--user-text) 66%,#777780);--line:color-mix(in srgb,var(--secondary) 38%,#282830);--glass-stroke:color-mix(in srgb,var(--secondary) 42%,transparent);--edge-soft:color-mix(in srgb,var(--secondary) 48%,transparent);--edge-mid:color-mix(in srgb,var(--secondary) 68%,transparent);--font-scale:1;--ui-scale:1;--control-radius:10px}
+    body{color:var(--user-text)}
+    body input,body textarea,body select{color:var(--user-text)}
+    .card,.auth-card,.preview-card,.appearance-preview,.notice,.sidebar,.topbar,.toast,.resource-item,.storage-panel,.storage-card,.file-table.cards-mode tr,.upload-progress-wrap{border-color:var(--edge-soft)!important}
+    .btn:not(.primary):not(.danger),.input,.select,.appearance-select,.color-input,.mini-btn,.file-symbol,.swatch,.avatar,.brand-preview-icon{border-color:var(--edge-soft)!important}
+    .card:hover,.file-table.cards-mode tr:hover,.btn:not(.primary):hover,.mini-btn:hover,.input:focus,.select:focus,.appearance-select:focus{border-color:var(--secondary)!important}
+    .nav button.active{outline:1px solid var(--edge-mid)!important;border-color:var(--edge-soft)!important}
+    .file-table th,.file-table td,.activity-row,.permission-item{border-color:var(--edge-soft)!important}
+    .drop-zone{border-color:color-mix(in srgb,var(--secondary) 65%,transparent)!important}
+    body,.page-title,.card-title,.section-head h1,.file-label,.file-open,.activity-name,.permission-item strong,.nav button.active{color:var(--user-text)}
+    .nav button:not(.active),.field label,.appearance-group>label,.stat-label,.stat-foot,.progress-row,.root-amount,.file-table th,.file-kind-hint,.activity-meta,.hint,.muted,.permission-item span,.connection{color:color-mix(in srgb,var(--user-text) 70%,transparent)!important}
+    .nav button:hover{color:var(--user-text)!important}
+    .btn:not(.primary):not(.danger){color:var(--user-text)!important}
+    .file-symbol[data-kind="disk_image"]{background:transparent!important;border:0!important;border-color:transparent!important;box-shadow:none!important;border-radius:0!important}
+    .file-symbol[data-kind="disk_image"] .file-symbol-fallback{display:grid;place-items:center;width:100%;height:100%;font-size:0}
+    .disk-icon{display:block;width:34px;height:34px;color:var(--accent);stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .file-table.cards-mode .file-symbol[data-kind="disk_image"] .disk-icon{width:48px;height:48px}
+    html[data-radius="sharp"]{--radius:7px;--control-radius:6px}
+    html[data-radius="soft"]{--radius:15px;--control-radius:10px}
+    html[data-radius="round"]{--radius:22px;--control-radius:16px}
+    html[data-radius] .card,html[data-radius] .auth-card,html[data-radius] .preview-card,html[data-radius] .appearance-preview,html[data-radius] .notice,html[data-radius] .resource-item,html[data-radius] .file-table.cards-mode tr,html[data-radius] .storage-panel,html[data-radius] .storage-card{border-radius:var(--radius)!important}
+    html[data-radius] .btn,html[data-radius] .input,html[data-radius] .select,html[data-radius] .appearance-select,html[data-radius] .color-input,html[data-radius] .mini-btn,html[data-radius] .drop-zone,html[data-radius] .toast,html[data-radius] .upload-progress-wrap,html[data-radius] .nav button,html[data-radius] .swatch,html[data-radius] .avatar{border-radius:var(--control-radius)!important}
+    html[data-radius] .file-symbol{border-radius:var(--control-radius)!important}
+    /* 0.4.3: menus must not be clipped by scaled cards, file tiles or scroll containers. */
+    .card,.resource-item,.file-table.cards-mode tr{overflow:visible}
+    .file-menu,.action-menu,.context-menu,.dropdown-menu,[role="menu"]{z-index:10000;max-width:min( min(320px, calc(100vw - 24px)), calc(100% - 8px));overflow:visible;overscroll-behavior:contain}
+    .file-menu[hidden],.action-menu[hidden],.context-menu[hidden],.dropdown-menu[hidden]{display:none!important}
+    .file-menu button,.action-menu button,.context-menu button,.dropdown-menu button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+    /* Native popovers render in the top layer and escape overflow/zoom clipping. */
+    [popover]{position:fixed;z-index:2147483000;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow:auto;margin:0}
+    [popover]::backdrop{background:transparent}
+    /* CSS zoom scales the complete app rather than shrinking only the central column. */
+    #appView.app{zoom:var(--ui-scale,1);width:100%;max-width:100%;min-width:0}
+    #appView .content,#appView .page-view,#appView .grid,#appView .resource-panel{min-width:0;max-width:100%}
+    .scale-range{display:block;width:100%;accent-color:var(--accent);min-height:28px;margin:2px 0}
+    .scale-range-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:calc(11px * var(--font-scale,1))}
+    #uiScaleValue{color:var(--accent);font-variant-numeric:tabular-nums;margin-left:6px}
+    @media(max-width:720px){
+      .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+      .stats>.card{padding:12px;min-width:0}
+      .stats .stat-value{font-size:calc(22px * var(--font-scale,1));overflow-wrap:anywhere}
+      .stats .stat-label{gap:6px;align-items:flex-start}
+    }
+    @media(min-width:521px) and (max-width:1050px){.resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:520px){.resource-grid{grid-template-columns:minmax(0,1fr)}.resource-item{min-width:0}.network-values{flex-wrap:wrap;min-width:0}}
+    @media(max-width:380px){.stats>.card{padding:10px}.stats .stat-value{font-size:calc(19px * var(--font-scale,1))}}
+
+
+/* Personal dashboard workspace */
+.dashboard-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dashboard-toolbar .btn{min-width:42px}
+#dashboardCanvas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:14px;position:relative;min-width:0}
+.dash-widget{position:relative;min-width:0;min-height:110px;transition:transform .22s ease,opacity .2s ease;grid-column:span var(--w,2);grid-row:span 1}
+.dash-widget>.card,.dash-widget>.grid{height:100%;min-width:0}
+.dash-widget.edit-mode{outline:1px dashed var(--accent);outline-offset:3px;cursor:grab}
+.dash-widget.edit-mode:active{cursor:grabbing}
+.dash-widget.dragging{opacity:.35;transform:scale(.97)}
+.dash-widget .widget-tools{display:none!important}
+.dashboard-editing .dash-widget .widget-tools{display:none!important}
+.widget-tool{border:1px solid var(--border);background:rgba(12,12,16,.88);color:var(--text);border-radius:10px;padding:5px 8px;cursor:pointer}
+
+.dashboard-editing 
+.widget-add-modal{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.66);display:grid;place-items:center;padding:18px}
+.widget-add-panel{width:min(560px,100%);max-height:85vh;overflow:auto;background:var(--panel);border:1px solid var(--border);border-radius:22px;padding:18px;backdrop-filter:blur(28px)}
+.dash-widget{overflow:visible}.dash-widget>.card{overflow:hidden}.dash-widget .widget-tools{top:7px;right:7px}.dash-widget .widget-clock{min-height:104px}.widget-face{line-height:1.15}.widget-add-panel{max-height:min(82dvh,720px)}
+
+.widget-choice img{width:26px;height:26px;object-fit:contain}
+.widget-face{font-size:clamp(25px,4vw,48px);font-weight:650;letter-spacing:-.05em}
+.widget-clock{display:flex;min-height:130px;flex-direction:column;justify-content:center;align-items:center;gap:8px}
+.widget-retro{font-family:ui-monospace,monospace;letter-spacing:.08em}
+.widget-sub{font-size:12px;color:var(--muted)}
+.dashboard-edit-hint{font-size:12px;color:var(--muted)}
+.dashboard-editing .dash-widget{animation:widgetFloat .25s ease;touch-action:pan-y}.dashboard-editing .dash-widget.dragging{touch-action:none}
+@keyframes widgetFloat{0%{transform:scale(.985)}100%{transform:scale(1)}}
+html.wallpaper-active{background:transparent!important;background-color:transparent!important}
+body.wallpaper-active{background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;background-attachment:fixed!important;background-color:#080b10!important}
+body.wallpaper-active .app{background:transparent}
+body.wallpaper-active .card{background:rgba(22,22,28,var(--widget-glass,.72));backdrop-filter:blur(var(--widget-blur,18px));}
+body.wallpaper-active .sidebar,body.wallpaper-active .topbar{background:rgba(10,10,14,var(--widget-glass,.72));backdrop-filter:blur(var(--widget-blur,18px))}
+#widgetHoldHint{position:fixed;inset:0;z-index:9998;pointer-events:none;display:none;background:rgba(0,0,0,.08)}
+.dashboard-editing #widgetHoldHint{display:block}
+@media(max-width:1100px){#dashboardCanvas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){#dashboardCanvas{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.dash-widget{grid-column:span 2}.dash-widget[style*="--w: 1"]{grid-column:span 1}.dash-widget.span-full{grid-column:1/-1}}
+
+/* 0.5.2 — dedicated phone layout; desktop zoom remains unchanged. */
+.nav-ico{display:inline-flex;align-items:center;justify-content:center;flex:0 0 20px;width:20px;height:20px}
+.nav-ico svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:720px){
+  #appView.app{zoom:1!important;width:100%;max-width:100%;min-height:100dvh;overflow-x:clip}
+  #appView .main{width:100%;min-width:0;min-height:100dvh}
+  #appView .content{width:100%;min-width:0;max-width:100%;padding:18px 14px calc(28px + env(safe-area-inset-bottom))}
+  #appView .sidebar{position:fixed;inset:0 auto 0 0;width:min(286px,86vw);max-width:86vw;height:100dvh;min-height:100dvh;padding:calc(18px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom));transform:translateX(-105%);left:0;overflow-y:auto;overscroll-behavior:contain;z-index:60;transition:transform .24s ease}
+  #appView .sidebar.open{left:0;transform:translateX(0)}
+  #appView .sidebar .nav button{min-height:48px;padding:12px 13px;gap:13px;font-size:15px}
+  #appView .sidebar .nav-ico{width:22px;flex-basis:22px}
+  #appView .side-bottom{margin-top:auto;padding-bottom:8px}
+  #appView .topbar{position:sticky;top:0;z-index:20;width:100%;height:auto;min-height:64px;padding:calc(8px + env(safe-area-inset-top)) 13px 8px;gap:8px}
+  #appView .page-title{font-size:16px}
+  #appView .top-actions{gap:8px}
+  #appView .section-head{gap:14px;margin-bottom:16px}
+  #appView .section-head h1{font-size:24px;line-height:1.2}
+  #appView .dashboard-toolbar{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+  #appView .dashboard-toolbar .btn{min-height:44px}
+  #dashboardCanvas{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row;gap:10px;width:100%;min-width:0}
+  #dashboardCanvas>.dash-widget{grid-column:span var(--w,2)!important;grid-row:span var(--h,1)!important;min-width:0;width:100%}#dashboardCanvas>.dash-widget[style*="--w: 4"]{grid-column:1/-1!important}#dashboardCanvas>.dash-widget[style*='--w: 1']{grid-column:span 1!important}
+  #dashboardCanvas>.dash-widget>.card,#dashboardCanvas>.dash-widget>.grid{width:100%;min-width:0}
+  #dashboardCanvas .grid.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  #dashboardCanvas .stats>.card{min-width:0;padding:13px 11px}
+  #dashboardCanvas .stat-value{font-size:clamp(19px,6vw,27px);overflow-wrap:anywhere}
+  #dashboardCanvas .resource-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  #dashboardCanvas .resource-item{min-width:0;padding:12px}
+  #dashboardCanvas .resource-head{gap:7px;align-items:flex-start}
+  #dashboardCanvas .resource-head>span{min-width:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  #dashboardCanvas .resource-head strong{font-size:14px;white-space:nowrap}
+  #dashboardCanvas .resource-item small{overflow-wrap:anywhere}
+  #dashboardCanvas .activity-row{gap:10px}
+  #dashboardCanvas .widget-tools{top:6px;right:6px}
+  #dashboardCanvas 
+  #appView .card,#appView .storage-panel,#appView .appearance-preview{min-width:0;max-width:100%;overflow-wrap:anywhere}
+  #appView input:not([type=checkbox]):not([type=radio]),#appView select,#appView textarea{min-width:0;max-width:100%;width:100%}
+  #appView .settings-grid,#appView .two-col,#appView .resource-grid{min-width:0}
+  #appView .settings-grid{grid-template-columns:minmax(0,1fr)}
+  #appView .toolbar{flex-wrap:wrap;min-width:0}
+  #appView .toolbar>*{max-width:100%;min-width:0}
+  #appView .file-table{min-width:500px}
+}
+@media(max-width:390px){
+  #dashboardCanvas .resource-grid{grid-template-columns:minmax(0,1fr)}
+  #dashboardCanvas .grid.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #appView .content{padding-left:11px;padding-right:11px}
+}
+
+
+.stats-wide-details{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;padding-top:8px}
+.stats-wide-details[hidden]{display:none!important}
+.stats-drive{border:1px solid var(--border);border-radius:12px;padding:12px;min-width:0;background:rgba(0,0,0,.12)}
+.stats-drive-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:600;min-width:0}
+.stats-drive-head span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stats-drive small{display:block;color:var(--muted);margin-top:5px}
+.stats-wide-summary{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+@media(max-width:720px){.stats-wide-details{grid-template-columns:minmax(0,1fr)}}
+
+
+    /* Shared frosted-glass material for every dashboard/storage surface. */
+    body.wallpaper-active .card,
+    body.wallpaper-active .storage-panel,
+    body.wallpaper-active .storage-card,
+    body.wallpaper-active .resource-item,
+    body.wallpaper-active .appearance-preview,
+    body.wallpaper-active .sidebar,
+    body.wallpaper-active .topbar,
+    body.wallpaper-active .mobile-menu{
+      background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.012) 48%),rgba(17,18,25,var(--widget-glass,.72))!important;
+      -webkit-backdrop-filter:blur(var(--widget-blur,18px)) saturate(155%)!important;
+      backdrop-filter:blur(var(--widget-blur,18px)) saturate(155%)!important;
+      border-color:rgba(255,255,255,.14);
+    }
+    /* 0.5.6: fixed viewport wallpaper. Cover crops excess edges to the device ratio
+       (for example 4:3 source on a 9:16 phone) without distorting the image. */
+    body.wallpaper-active{background-image:none!important;background-color:#080b10!important}
+    body.wallpaper-active::before{
+      content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+      background-image:var(--mcs-wallpaper-image);background-size:cover;
+      background-position:center center;background-repeat:no-repeat;transform:translateZ(0);
+    }
+    body.wallpaper-active .app{position:relative;z-index:1;background:transparent!important}
+    .brand-gallery-panel{width:min(760px,100%);max-height:min(86dvh,820px);padding:22px}
+    .brand-gallery-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:18px}
+    .brand-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
+      min-width:0;min-height:112px;padding:12px 8px;border:1px solid rgba(255,255,255,.13);
+      border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
+      color:var(--text);cursor:pointer;transition:transform .16s ease,border-color .16s ease,background .16s ease}
+    .brand-choice:hover,.brand-choice:focus-visible{transform:translateY(-2px);border-color:var(--accent);background:rgba(255,255,255,.09);outline:none}
+    .brand-choice img{width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 5px 12px rgba(0,0,0,.32))}
+    .brand-choice span{font-size:11px;line-height:1.25;text-align:center;color:var(--muted)}
+    @media(max-width:720px){.brand-gallery-panel{padding:15px}.brand-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.brand-choice{min-height:100px;padding:9px 5px}.brand-choice img{width:48px;height:48px}}
+    @media(max-width:380px){.brand-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+    .wallpaper-status{display:block;min-height:18px;padding:8px 10px;border:1px solid rgba(255,255,255,.10);border-radius:10px;background:rgba(255,255,255,.035);line-height:1.4}
+    .wallpaper-status[data-state="loading"]{color:#fbbf24;border-color:rgba(251,191,36,.28)}
+    .wallpaper-status[data-state="success"]{color:#86efac;border-color:rgba(134,239,172,.28)}
+    .wallpaper-status[data-state="error"]{color:#fca5a5;border-color:rgba(252,165,165,.28)}
+    #wallpaperFile:disabled{opacity:.65;cursor:progress}
+
+    /* 0.5.5 — mobile layout, tactile Liquid Glass, aspect-ratio-correct wallpaper. */
+    body.wallpaper-active #dashboardCanvas .card,
+    body.wallpaper-active #dashboardCanvas .resource-item,
+    body.wallpaper-active .storage-card,
+    body.wallpaper-active .storage-panel{
+      position:relative;isolation:isolate;overflow:hidden;
+      background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.018) 52%,rgba(0,0,0,.10)),rgba(12,20,25,.38)!important;
+      -webkit-backdrop-filter:blur(22px) saturate(165%)!important;
+      backdrop-filter:blur(22px) saturate(165%)!important;
+      border:1px solid rgba(180,255,239,.27)!important;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.16),0 8px 26px rgba(0,0,0,.12);
+    }
+    body.wallpaper-active #dashboardCanvas .card::after,
+    body.wallpaper-active #dashboardCanvas .resource-item::after{
+      content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+      opacity:.22;
+      background-image:radial-gradient(rgba(255,255,255,.34) .55px,transparent .8px),linear-gradient(115deg,rgba(255,255,255,.10),transparent 42%,rgba(255,255,255,.035));
+      background-size:4px 4px,100% 100%;mix-blend-mode:soft-light;
+    }
+    body.wallpaper-active #dashboardCanvas .card>* ,
+    body.wallpaper-active #dashboardCanvas .resource-item>*{position:relative;z-index:1}
+    #dashboardCanvas>.dash-widget{cursor:grab;user-select:none;-webkit-user-select:none}
+    #dashboardCanvas>.dash-widget.dragging,
+    #resourceGrid>.resource-item.dragging{opacity:.68;z-index:30;outline:2px solid var(--accent);box-shadow:0 12px 32px rgba(0,0,0,.28)}
+    #dashboardCanvas>.dash-widget:active,#resourceGrid>.resource-item:active{cursor:grabbing}
+    @media(max-width:720px){
+      #dashboardCanvas{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important;align-items:start}
+      #dashboardCanvas>#statsWidget{grid-column:1/-1!important;width:100%;min-width:0}
+      #dashboardCanvas>#statsWidget>.grid.stats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch}
+      #dashboardCanvas>#statsWidget>.grid.stats>.card{width:100%;min-width:0;min-height:132px;overflow:hidden}
+      #dashboardCanvas>.dash-widget[data-widget-id="monitor"]{grid-column:1/-1!important}
+      #dashboardCanvas>.dash-widget[data-widget-id="usage"],#dashboardCanvas>.dash-widget[data-widget-id="activity"]{grid-column:1/-1!important}
+      #dashboardCanvas>.dash-widget{touch-action:pan-y}
+      #dashboardCanvas>.dash-widget.dragging,#resourceGrid>.resource-item.dragging{touch-action:none}
+    }
+    @media(max-width:380px){#dashboardCanvas>#statsWidget>.grid.stats>.card{padding:12px 10px;min-height:124px}}
+
+
+/* My Cloud Server 0.5.12 — wallpaper layer must come AFTER all theme/body rules.
+   The page theme uses background shorthand later in the stylesheet; a dedicated
+   fixed pseudo-element avoids that shorthand clearing the wallpaper image. */
+html.wallpaper-active,
+html.wallpaper-active body{
+  background:transparent!important;
+}
+html.wallpaper-active body{
+  isolation:isolate!important;
+  position:relative!important;
+}
+html.wallpaper-active body::before{
+  content:""!important;
+  display:block!important;
+  position:fixed!important;
+  inset:0!important;
+  z-index:-1!important;
+  pointer-events:none!important;
+  background-image:var(--mcs-wallpaper-image)!important;
+  background-size:cover!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+  background-color:#080b10!important;
+  transform:translateZ(0);
+}
+
+/* My Cloud Server 0.5.13 — unified matte Liquid Glass for system monitoring.
+   Match the sidebar's smooth frosted surface and remove the dotted overlay.
+   Alpha and blur follow the existing Glass Transparency control variables. */
+body.wallpaper-active #dashboardCanvas .card,
+body.wallpaper-active #dashboardCanvas .resource-item,
+body.wallpaper-active #dashboardCanvas .dash-widget>.card{
+  background:
+    linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.012) 38%),
+    rgba(17,18,25,var(--widget-glass,.72))!important;
+  -webkit-backdrop-filter:blur(var(--widget-blur,18px)) saturate(155%)!important;
+  backdrop-filter:blur(var(--widget-blur,18px)) saturate(155%)!important;
+  border-color:rgba(255,255,255,.14)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 8px 26px rgba(0,0,0,.12)!important;
+}
+/* Remove the old grain/dot texture completely; retain only smooth matte blur. */
+body.wallpaper-active #dashboardCanvas .card::after,
+body.wallpaper-active #dashboardCanvas .resource-item::after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+  opacity:0!important;
+}
+
+
+/* 0.6.0 security, recycle bin and disk health */
+.btn.danger,.mini-btn.danger{border-color:rgba(248,113,113,.42);color:#fca5a5}
+.trash-expiry{color:var(--muted);font-size:12px}
+.health-status{display:inline-flex;align-items:center;gap:6px;font-size:12px}
+.health-dot{width:8px;height:8px;border-radius:50%;background:#34d399;display:inline-block}
+.health-dot.warning{background:#fbbf24}.health-dot.error{background:#f87171}
+
+
+/* 0.6.1 — matte dashboard surfaces */
+#dashboardCanvas>.dash-widget>.card,
+#dashboardCanvas .stats>.card{
+  background:var(--panel)!important;
+  border:1px solid var(--line)!important;
+  box-shadow:var(--card-shadow,none);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+#dashboardCanvas .info-widget{min-height:145px;display:flex;flex-direction:column;justify-content:flex-start;gap:8px}
+#dashboardCanvas .widget-face{font-size:clamp(22px,2.1vw,30px);font-weight:700;letter-spacing:-.7px;line-height:1.2}
+#dashboardCanvas .widget-sub{color:var(--muted);font-size:12px;line-height:1.45}
+#dashboardCanvas .network-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#dashboardCanvas .network-stats>div{display:flex;flex-direction:column;gap:5px}
+#dashboardCanvas .network-stats strong{font-size:20px;font-weight:650}
+#dashboardCanvas .system-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+#dashboardCanvas .system-info-grid>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+#dashboardCanvas .system-info-grid strong{font-size:13px;overflow-wrap:anywhere}
+#dashboardCanvas .storage-summary-row{display:flex;align-items:baseline;gap:8px}
+#dashboardCanvas .storage-summary-row strong{font-size:25px}
+#dashboardCanvas .storage-summary-row span{color:var(--muted);font-size:12px}
+@media(max-width:900px){#dashboardCanvas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#dashboardCanvas{grid-template-columns:1fr}#dashboardCanvas>.dash-widget{grid-column:span 1!important}}
+
+
+/* 0.6.2 dashboard polish */
+#dashboardCanvas .trash-overview-card{display:flex;flex-direction:column;gap:10px;min-height:100%}
+#dashboardCanvas .trash-preview{display:flex;flex-direction:column;gap:7px;min-height:58px}
+#dashboardCanvas .trash-preview-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);min-width:0}
+#dashboardCanvas .trash-preview-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+#dashboardCanvas #openTrashFromDashboard{align-self:flex-start;margin-top:auto}
+#dashboardCanvas .widget-icon{display:inline-flex;align-items:center}
+
+
+/* 0.6.3 — paired overview tiles and preference-aware recycle bin cards */
+#dashboardCanvas #statsWidget>.grid.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+#dashboardCanvas #statsWidget>.grid.stats>.card{min-width:0}
+#dashboardCanvas #statsWidget .stat-label{display:flex;align-items:center;gap:8px;min-width:0}
+#dashboardCanvas #statsWidget .stat-label img{flex:0 0 22px}
+#trashTable.cards-mode{display:block;width:100%;min-width:0}
+#trashTable.cards-mode thead{display:none}
+#trashTable.cards-mode tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+#trashTable.cards-mode tbody tr{display:flex;flex-direction:column;gap:4px;min-width:0;padding:13px;background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius)}
+#trashTable.cards-mode tbody td{display:block;min-width:0;width:100%;padding:5px 2px;border:0;white-space:normal;overflow-wrap:anywhere}
+#trashTable.cards-mode tbody td:before{content:attr(data-label);display:block;margin-bottom:3px;color:var(--muted);font-size:10px;font-weight:650;text-transform:uppercase;letter-spacing:.04em}
+#trashTable.cards-mode tbody td:first-child:before{display:none}
+#trashTable.cards-mode .trash-item-name{display:block;font-size:15px;overflow-wrap:anywhere}
+#trashTable.cards-mode .row-actions{display:flex;flex-wrap:wrap;gap:7px}
+#trashTable.cards-mode .empty{grid-column:1/-1}
+@media(max-width:720px){
+  #dashboardCanvas #statsWidget>.grid.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #trashTable.cards-mode tbody{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  #trashTable.cards-mode tbody tr{padding:10px}
+  #trashTable.cards-mode .row-actions{flex-direction:column;align-items:stretch}
+  #trashTable.cards-mode .row-actions button{width:100%;white-space:normal}
+}
+@media(max-width:380px){#trashTable.cards-mode tbody{grid-template-columns:1fr}}
+
+/* 0.6.4 — mobile dashboard fills the grid without altering desktop */
+@media(max-width:720px){
+  #dashboardCanvas>.dash-widget[data-widget-id="storage-detail"],
+  #dashboardCanvas>.dash-widget[data-widget-id="usage"],
+  #dashboardCanvas>.dash-widget[data-widget-id="activity"]{
+    grid-column:1/-1!important;
+    width:100%;
+    min-width:0;
+  }
+  #dashboardCanvas>.dash-widget[data-widget-id="storage-detail"]>.card,
+  #dashboardCanvas>.dash-widget[data-widget-id="usage"]>.card,
+  #dashboardCanvas>.dash-widget[data-widget-id="activity"]>.card{
+    width:100%;
+    min-width:0;
+  }
+  #dashboardCanvas #statsWidget>.grid.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+
+/* 0.6.5 — mobile-only network and recycle-bin spacing */
+@media(max-width:720px){
+  /* Network traffic gets the full row, matching the system information panel. */
+  #dashboardCanvas>.dash-widget[data-widget-id="network-detail"]{
+    grid-column:1/-1!important;
+    width:100%;
+    min-width:0;
+  }
+  #dashboardCanvas>.dash-widget[data-widget-id="network-detail"]>.card{
+    width:100%;
+    min-width:0;
+  }
+  /* Recycle bin uses the full row and a taller panel so the row is visually filled. */
+  #dashboardCanvas>.dash-widget[data-widget-id="trash-overview"]{
+    grid-column:1/-1!important;
+    width:100%;
+    min-width:0;
+    align-self:stretch;
+  }
+  #dashboardCanvas>.dash-widget[data-widget-id="trash-overview"]>.card{
+    width:100%;
+    min-width:0;
+    min-height:220px;
+    height:100%;
+  }
+  #dashboardCanvas>.dash-widget[data-widget-id="trash-overview"] .trash-preview{
+    min-height:66px;
+  }
+}
+
+/* 0.6.9 — mobile system information fills the horizontal gap */
+@media screen and (max-width: 720px) {
+  #dashboardCanvas > .dash-widget[data-widget-id="system-detail"] {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    align-self: start !important;
+  }
+  #dashboardCanvas > .dash-widget[data-widget-id="system-detail"] > .card {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    display: block;
+  }
+  #dashboardCanvas > .dash-widget[data-widget-id="system-detail"] .system-info-grid {
+    flex: initial;
+    align-content: initial;
+    grid-auto-rows: auto;
+  }
+}
+</style>
+</head>
+<body>
+    <div id="authView" class="auth-wrap hidden">
+    <div class="auth-card">
+      <div class="brand"><div class="brand-icon"><img class="brand-icon-img" src="/branding/icon.png?size=192" alt="My Cloud"></div><span>My Cloud Server</span></div>
+      <div id="setupPanel" class="hidden">
+        <h1>Создай пароль администратора</h1>
+        <p>Создай главный аккаунт администратора. Затем сможешь добавлять отдельные аккаунты для других пользователей.</p>
+        <form id="setupForm">
+          <div class="field"><label>Новый пароль</label><input id="setupPassword" class="input" type="password" minlength="6" autocomplete="new-password" required placeholder="Минимум 6 символов"></div>
+          <div class="field"><label>Повтори пароль</label><input id="setupPassword2" class="input" type="password" minlength="6" autocomplete="new-password" required></div>
+          <button class="btn primary full" type="submit">Создать облако</button><div id="setupError" class="error"></div>
+        </form>
+        <div class="hint">Пароль хранится в виде криптографического хеша, а не в открытом виде.</div>
+      </div>
+      <div id="loginPanel" class="hidden">
+        <h1>С возвращением</h1><p>Войди в свой аккаунт, чтобы открыть общее облачное хранилище.</p>
+        <form id="loginForm">
+          <div class="field"><label>Логин</label><input id="loginUsername" class="input" type="text" autocomplete="username" value="admin" required autofocus placeholder="Например, admin"></div>
+          <div class="field"><label>Пароль</label><input id="loginPassword" class="input" type="password" autocomplete="current-password" required></div>
+          <button class="btn primary full" type="submit">Войти</button><div id="loginError" class="error"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="appView" class="app hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="side-brand brand"><div class="brand-icon"><img class="brand-icon-img" src="/branding/icon.png?size=192" alt="My Cloud"></div><span>My Cloud Server</span></div>
+      <div><div class="nav-label">Рабочее пространство</div><nav class="nav">
+        <button data-page="dashboard" class="active"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>Обзор</button>
+        <button data-page="files"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="2.5" cy="5" r=".5"/><circle cx="2.5" cy="12" r=".5"/><circle cx="2.5" cy="19" r=".5"/></svg></span>Файлы</button>
+        <button data-page="trash"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 11v5m4-5v5"/></svg></span>Корзина</button>
+        <button data-page="storage"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15h18m-5 2h.01"/></svg></span>Хранилище</button>
+        <button data-page="activity"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Активность</button>
+        <button data-page="users" data-admin><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Пользователи</button>
+        <button data-page="settings"><span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1 0 2Z"/></svg></span>Настройки</button>
+      </nav></div>
+      <div class="side-bottom"><div class="connection"><span class="dot"></span><span>Локальный сервер активен</span></div><div class="hint" style="margin-top:7px">Доступ защищён паролем</div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button id="mobileMenu" class="btn ghost mobile-menu">☰</button><div id="topTitle" class="page-title">Обзор</div></div><div class="top-actions"><span id="currentUserName" class="muted small hide-mobile">Личный сервер</span><div id="currentUserAvatar" class="avatar">A</div><button id="logoutBtn" class="btn ghost">Выйти</button></div></header>
+      <div class="content">
+        <section id="page-dashboard" class="page-view">
+          <div class="section-head"><div><h1>Обзор</h1><p>Состояние домашнего облака в реальном времени.</p></div><button class="btn" onclick="loadDashboard()">↻ Обновить</button></div>
+          <div id="dashboardCanvas">
+          <div class="dash-widget" id="statsWidget" data-widget-id="stats" data-widget-title="Общая информация" style="--w:4"><div class="grid stats">
+            <div class="card"><div class="stat-label"><img class="metric-image stat-metric-image" src="/icons/ui/hard-drive.png" alt="">Объём хранилища</div><div id="statTotal" class="stat-value">—</div><div class="stat-foot">На подключённых дисках</div></div>
+            <div class="card"><div class="stat-label"><img class="metric-image stat-metric-image" src="/icons/ui/hard-drive.png" alt="">Свободно</div><div id="statFree" class="stat-value">—</div><div class="stat-foot">Доступно для загрузки</div></div>
+            <div class="card"><div class="stat-label"><img class="metric-image stat-metric-image" src="/icons/ui/floppy-disk.png" alt="">Файлов</div><div id="statFiles" class="stat-value">—</div><div class="stat-foot">Во всех хранилищах</div></div>
+            <div class="card"><div class="stat-label"><img class="metric-image stat-metric-image" src="/icons/ui/hard-drive.png" alt="">Занято</div><div id="statUsed" class="stat-value">—</div><div class="stat-foot">Использовано места</div></div>
+            <div class="card"><div class="stat-label"><img class="metric-image stat-metric-image" src="/icons/ui/cpu.png" alt="">Процессор</div><div id="statCpu" class="stat-value">—</div><div class="stat-foot">Общая загрузка CPU</div></div>
+            <div class="card"><div class="stat-label"><img class="metric-image stat-metric-image" src="/icons/ui/memory.png" alt="">Оперативная память</div><div id="ramPercent" class="stat-value">—</div><div id="statRam" class="stat-foot">Использование RAM</div></div>
+            <div class="card"><div class="stat-label"><img class="metric-image stat-metric-image" src="/icons/ui/wifi.png" alt="">Сеть / Wi-Fi</div><div id="netRate" class="stat-value">—</div><div class="stat-foot"><span id="netDown">↓ —</span> &nbsp; <span id="netUp">↑ —</span></div></div>
+            <div class="card"><div class="stat-label"><img class="metric-image stat-metric-image" src="/icons/ui/wifi.png" alt="">Состояние соединения</div><div id="statConnection" class="stat-value">Онлайн</div><div id="statConnectionFoot" class="stat-foot">Сервер доступен</div></div>
+            <div id="statsWideDetails" class="stats-wide-details" hidden></div>
+          </div></div>
+          <div class="dash-widget" data-widget-id="usage" data-widget-title="Использование места" style="--w:2">
+            <div class="card"><div class="card-title">Использование места <span class="muted small">Все диски</span></div><div class="progress-row"><span>Занято</span><strong id="usedText">—</strong></div><div class="progress"><span id="usedBar"></span></div><div class="progress-row" style="margin-top:14px"><span>Свободно</span><strong id="freeText">—</strong></div><div id="rootUsage"></div></div></div>
+          <div class="dash-widget" data-widget-id="activity" data-widget-title="Последние операции" style="--w:2">
+            <div class="card"><div class="card-title">Последние операции <span class="muted small">История</span></div><div id="recentActivity" class="activity"><div class="empty">Пока нет операций</div></div></div>
+          </div>
+          <div class="dash-widget" data-widget-id="server-status" data-widget-title="Состояние сервера" style="--w:1">
+            <div class="card info-widget"><div class="card-title"><img class="metric-image" src="/icons/ui/wifi.png" alt=""> Сервер</div><div class="widget-face" id="dashServerStatus">Онлайн</div><div class="widget-sub" id="dashServerVersion">My Cloud Server</div><div class="widget-sub" id="dashServerUptime">Время работы: —</div></div>
+          </div>
+          <div class="dash-widget" data-widget-id="cpu-detail" data-widget-title="Процессор" style="--w:1">
+            <div class="card info-widget"><div class="card-title"><img class="metric-image" src="/icons/ui/cpu.png" alt=""> Процессор</div><div class="widget-face" id="dashCpuValue">—</div><div class="progress"><span id="dashCpuBar"></span></div><div class="widget-sub">Текущая загрузка</div></div>
+          </div>
+          <div class="dash-widget" data-widget-id="ram-detail" data-widget-title="Оперативная память" style="--w:1">
+            <div class="card info-widget"><div class="card-title"><img class="metric-image" src="/icons/ui/memory.png" alt=""> Оперативная память</div><div class="widget-face" id="dashRamValue">—</div><div class="progress"><span id="dashRamBar"></span></div><div class="widget-sub" id="dashRamDetail">Использование RAM</div></div>
+          </div>
+          <div class="dash-widget" data-widget-id="gpu-detail" data-widget-title="Видеокарта" style="--w:1">
+            <div class="card info-widget"><div class="card-title"><img class="metric-image" src="/icons/ui/gpu.png" alt=""> Видеокарта</div><div class="widget-face" id="dashGpuValue">Н/Д</div><div class="progress"><span id="dashGpuBar"></span></div><div class="widget-sub" id="dashGpuDetail">Данные GPU</div></div>
+          </div>
+          <div class="dash-widget" data-widget-id="network-detail" data-widget-title="Сетевой трафик" style="--w:2">
+            <div class="card info-widget"><div class="card-title"><img class="metric-image" src="/icons/ui/wifi.png" alt=""> Сетевой трафик</div><div class="network-stats"><div><span class="widget-sub">Загрузка</span><strong id="dashNetDown">—</strong></div><div><span class="widget-sub">Отдача</span><strong id="dashNetUp">—</strong></div></div><div class="widget-sub">Текущая скорость передачи данных сервера</div></div>
+          </div>
+          <div class="dash-widget" data-widget-id="system-detail" data-widget-title="Система" style="--w:2">
+            <div class="card info-widget"><div class="card-title">Информация о системе</div><div class="system-info-grid"><div><span class="widget-sub">Время работы</span><strong id="dashUptime">—</strong></div><div><span class="widget-sub">Последний запуск</span><strong id="dashBootTime">—</strong></div><div><span class="widget-sub">Файлов в облаке</span><strong id="dashFileCount">—</strong></div><div><span class="widget-sub">Занято хранилища</span><strong id="dashStoragePercent">—</strong></div></div></div>
+          </div>
+          <div class="dash-widget" data-widget-id="storage-detail" data-widget-title="Хранилище подробно" style="--w:2">
+            <div class="card info-widget"><div class="card-title">Хранилище подробно</div><div class="storage-summary-row"><strong id="dashStorageFree">—</strong><span>свободно</span></div><div class="progress"><span id="dashStorageBar"></span></div><div class="widget-sub" id="dashStorageText">Занято — из —</div><div class="widget-sub" id="dashDiskCount">Подключённых хранилищ: —</div></div>
+          </div>
+          <div class="dash-widget" data-widget-id="trash-overview" data-widget-title="Корзина" style="--w:2">
+            <div class="card info-widget trash-overview-card"><div class="card-title"><img class="metric-image" src="/icons/ui/floppy-disk.png" alt=""> Корзина <span class="muted small">Общая</span></div><div class="storage-summary-row"><strong id="dashTrashCount">—</strong><span>объектов ожидают удаления</span></div><div class="widget-sub" id="dashTrashExpiry">Автоматическое удаление через 10 дней</div><div class="trash-preview" id="dashTrashPreview"><span class="widget-sub">Загрузка содержимого корзины…</span></div><button class="btn ghost" type="button" id="openTrashFromDashboard">Открыть корзину →</button></div>
+          </div>
+        </section>
+
+        <section id="page-files" class="page-view hidden">
+          <div class="section-head"><div><h1>Файлы</h1><p>Загружай, скачивай и организуй свои файлы.</p></div><label class="btn primary" for="uploadInput">↑ Загрузить файлы</label><input id="uploadInput" class="hidden" type="file" multiple></div>
+          <div class="card">
+            <div class="toolbar"><select id="rootSelect" class="select" aria-label="Хранилище"></select><label class="btn ghost" style="gap:7px"><input id="autoPool" type="checkbox" checked style="accent-color:var(--accent)"> Автовыбор диска при загрузке</label><button id="newFolderBtn" class="btn">＋ Новая папка</button><button id="refreshFiles" class="btn ghost">↻ Обновить</button></div>
+            <div class="toolbar file-tools"><input id="fileSearch" class="input" type="search" placeholder="Поиск в текущей папке…" aria-label="Поиск файлов"><select id="fileSort" class="select" aria-label="Сортировка"><option value="name">По имени</option><option value="newest">Сначала новые</option><option value="largest">Сначала большие</option></select><span id="fileCount" class="hint"></span></div>
+            <div id="breadcrumb" class="breadcrumb">Корень</div>
+            <div id="dropZone" class="drop-zone"><span class="drop-zone-icon">⇧</span><span><strong>Перетащи файлы сюда</strong><small>или нажми «Загрузить файлы» выше</small></span></div>
+            <div class="upload-progress-wrap hidden" id="uploadProgressWrap"><div class="upload-progress-label"><span id="uploadProgressName">Подготовка загрузки…</span><strong id="uploadProgressPercent">0%</strong></div><div class="progress upload-progress"><span id="uploadProgressBar"></span></div></div>
+            <div class="table-wrap"><table id="fileTable" class="file-table"><thead><tr><th>Название</th><th>Размер</th><th>Изменён</th><th>Добавил</th><th></th></tr></thead><tbody id="fileRows"><tr><td colspan="5" class="empty">Загрузка...</td></tr></tbody></table></div>
+            <div id="uploadStatus" class="hint" style="margin-top:12px"></div>
+          </div>
+        </section>
+
+        <section id="page-trash" class="page-view hidden">
+          <div class="section-head"><div><h1>Корзина</h1><p>Общая корзина для всех пользователей. Файлы автоматически удаляются окончательно через 10 дней.</p></div><div class="row-actions"><button class="btn" id="refreshTrash">↻ Обновить</button><button class="btn danger" id="emptyTrash" data-admin>Очистить корзину</button></div></div>
+          <div class="notice" style="margin-bottom:16px">Удалённые файлы хранятся на том же диске, что и исходные данные. Восстановить объект может любой пользователь. Окончательно удалять отдельные файлы и очищать корзину может администратор.</div>
+          <div class="card"><div class="table-wrap"><table id="trashTable" class="file-table"><thead><tr><th>Название</th><th>Исходное расположение</th><th>Удалил</th><th>Дата удаления</th><th>Размер</th><th></th></tr></thead><tbody id="trashRows"><tr><td colspan="6" class="empty">Загрузка...</td></tr></tbody></table></div><div id="trashSummary" class="hint" style="margin-top:12px"></div></div>
+        </section>
+
+        <section id="page-storage" class="page-view hidden">
+          <div class="section-head"><div><h1>Хранилище</h1><p>Логический пул из обычных папок на твоих дисках.</p></div><button class="btn" id="refreshStorage">↻ Обновить</button></div>
+          <div class="notice" style="margin-bottom:16px">Новые файлы можно автоматически направлять в хранилище с наибольшим свободным местом. Добавление диска не форматирует и не объединяет физические разделы.</div>
+          <div id="storageCards" class="grid storage-cards"></div>
+          <div class="section-head" style="margin-top:22px"><div><h2>Состояние дисков</h2><p>Свободное место, доступность и предупреждения.</p></div><button class="btn ghost" id="refreshDiskHealth">↻ Проверить</button></div>
+          <div id="diskHealthCards" class="grid storage-cards"><div class="card muted">Проверка состояния...</div></div>
+          <div class="hint">Проверка SMART требует установленной утилиты smartctl. Без неё отображаются доступность диска и предупреждения по свободному месту.</div>
+        </section>
+
+        <section id="page-activity" class="page-view hidden">
+          <div class="section-head"><div><h1>Активность</h1><p>История действий в облаке: кто загрузил, скачал, создал или удалил объект.</p></div><button class="btn" id="refreshActivity">↻ Обновить</button></div>
+          <div class="card">
+            <div class="toolbar"><input id="activitySearch" class="input" type="search" placeholder="Поиск по пользователю, действию или файлу"><select id="activityAction" class="select"><option value="">Все действия</option><option>Загрузка</option><option>Скачивание</option><option>Удаление</option><option>Создание папки</option><option>Вход</option><option>Создание аккаунта</option><option>Отключение аккаунта</option></select></div>
+            <div class="table-wrap"><table class="file-table activity-table"><thead><tr><th>Пользователь</th><th>Действие</th><th>Объект</th><th>Дата</th><th>Размер</th></tr></thead><tbody id="activityRows"><tr><td colspan="5" class="empty">Загрузка истории…</td></tr></tbody></table></div>
+            <div id="activityScope" class="hint" style="margin-top:12px"></div>
+          </div>
+        </section>
+
+        <section id="page-users" class="page-view hidden" data-admin>
+          <div class="section-head"><div><h1>Пользователи</h1><p>Создавай отдельные аккаунты. Все участники используют общее хранилище, а авторство загрузок сохраняется.</p></div><button class="btn" id="refreshUsers">↻ Обновить</button></div>
+          <div class="grid settings-grid">
+            <div class="card">
+              <div class="card-title">Создать аккаунт</div>
+              <form id="createUserForm">
+                <div class="field"><label for="newUsername">Логин</label><input id="newUsername" class="input" required minlength="3" maxlength="32" pattern="[A-Za-z0-9._-]{3,32}" placeholder="Например, kasper"></div>
+                <div class="field"><label for="newDisplayName">Отображаемое имя</label><input id="newDisplayName" class="input" maxlength="48" placeholder="Имя пользователя"></div>
+                <div class="field"><label for="newUserPassword">Пароль (минимум 6 символов)</label><input id="newUserPassword" class="input" type="password" minlength="6" autocomplete="new-password" required></div>
+                <div class="field"><label for="newUserRole">Роль</label><select id="newUserRole" class="appearance-select"><option value="user">Пользователь — работа с файлами</option><option value="admin">Администратор — полный доступ</option></select></div>
+                <button class="btn primary full" type="submit">＋ Создать аккаунт</button>
+                <div id="createUserMessage" class="hint" style="margin-top:10px"></div>
+              </form>
+            </div>
+            <div class="card">
+              <div class="card-title">Правила доступа</div>
+              <div class="permission-item"><strong>Администратор</strong><span>Управление аккаунтами, настройками, всеми файлами и журналом действий.</span></div>
+              <div class="permission-item"><strong>Пользователь</strong><span>Просмотр, загрузка, скачивание, создание папок и удаление только собственных загрузок.</span></div>
+              <div class="permission-item"><strong>Общее хранилище</strong><span>Файлы доступны всем активным аккаунтам. В списке файлов и журнале видно, кто их загрузил.</span></div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:16px"><div class="card-title">Аккаунты облака</div><div class="table-wrap"><table class="file-table"><thead><tr><th>Логин</th><th>Имя</th><th>Роль</th><th>Статус</th><th></th></tr></thead><tbody id="usersRows"><tr><td colspan="5" class="empty">Загрузка аккаунтов…</td></tr></tbody></table></div></div>
+        </section>
+
+        <section id="page-settings" class="page-view hidden">
+          <div class="section-head"><div><h1>Настройки</h1><p>Внешний вид и защита личного облака.</p></div></div>
+          <div class="grid settings-grid">
+            <div class="card" data-admin><div class="card-title">Полная персонализация</div><p class="muted small">Единые параметры оформления аккаунта. Цвет, стиль, плотность и типографика сохраняются на сервере.</p>
+              <div class="appearance-color-list">
+                <div class="appearance-group"><label for="accentPicker">Основной цвет</label><div class="color-row"><input id="accentPicker" class="color-input" type="color" value="#8B5CF6"><input id="accentHex" class="input hex-input mono" value="#8B5CF6" maxlength="7"></div></div>
+                <div class="appearance-group"><label for="textColorPicker">Цвет основного текста</label><div class="color-row"><input id="textColorPicker" class="color-input" type="color" value="#F4F4F5"><input id="textColorHex" class="input hex-input mono" value="#F4F4F5" maxlength="7"></div></div>
+                <div class="appearance-group"><label for="subtextColorPicker">Цвет под-текста</label><div class="color-row"><input id="subtextColorPicker" class="color-input" type="color" value="#9999A4"><input id="subtextColorHex" class="input hex-input mono" value="#9999A4" maxlength="7"></div></div>
+                <div class="appearance-group"><label for="buttonColorPicker">Цвет кнопок</label><div class="color-row"><input id="buttonColorPicker" class="color-input" type="color" value="#8B5CF6"><input id="buttonColorHex" class="input hex-input mono" value="#8B5CF6" maxlength="7"></div></div>
+              </div>
+              <span class="hint">Нажми на любой цвет, чтобы открыть палитру и выбрать оттенок отдельно.</span>
+              <div class="appearance-group"><label for="styleMode">Стиль интерфейса</label><select id="styleMode" class="appearance-select"><option value="glass">Liquid Glass — стеклянный</option><option value="classic">Классический — чёткие поверхности</option><option value="minimal">Минимализм — лёгкий и быстрый</option></select><span class="hint">Стеклянный стиль использует прозрачность и размытие; классический — плотные поверхности; минимализм — минимум эффектов.</span></div>
+              <div class="appearance-group"><label for="densityMode">Плотность элементов</label><select id="densityMode" class="appearance-select"><option value="compact">Компактная</option><option value="comfortable">Стандартная</option><option value="spacious">Свободная</option></select></div>
+              <div class="appearance-group"><label for="fontMode">Размер текста</label><select id="fontMode" class="appearance-select"><option value="small">Маленький</option><option value="normal">Обычный</option><option value="large">Крупный</option></select></div>
+              <div class="appearance-group"><label for="radiusMode">Скругление элементов</label><select id="radiusMode" class="appearance-select"><option value="sharp">Минимальное</option><option value="soft">Среднее</option><option value="round">Сильное</option></select></div>
+              <div class="appearance-group"><label for="fileViewMode">Отображение файлов</label><select id="fileViewMode" class="appearance-select"><option value="list">Список</option><option value="cards">Карточки</option></select></div>
+              <button id="saveAppearance" class="btn primary full appearance-save-btn" type="button">Сохранить оформление</button>
+            </div><div class="card" style="margin-top:16px"><div class="card-title">Обои</div>
+            <div class="appearance-group"><label for="wallpaperFile">Обои главного экрана</label><input id="wallpaperFile" class="input" type="file" accept="image/*"><span class="hint">PNG, JPG, WebP и другие изображения. Обои сохраняются в этом браузере (до 25 МБ исходный размер).</span><span id="wallpaperStatus" class="hint wallpaper-status" role="status" aria-live="polite">Обои хранятся отдельно в браузере каждого устройства.</span><button class="btn" id="removeWallpaper" type="button">Убрать обои</button></div>
+            <div class="appearance-group"><label for="glassAmount">Прозрачность стекла <strong id="glassAmountValue">72%</strong></label><input id="glassAmount" class="scale-range" type="range" min="15" max="95" step="1" value="72"><div class="scale-range-labels"><span>Больше матовости</span><span>Больше прозрачности</span></div></div>
+            <div class="card-title" style="margin-top:18px">Иконка приложения</div>
+            <div class="appearance-group"><button class="btn" id="openBrandGallery" type="button">▦ Открыть каталог иконок · 30 вариантов</button><span class="hint">Выбери вариант облака, цвет и форму оформления.</span></div>
+            <div class="appearance-group"><label for="customBrandIcon">Или загрузи собственную иконку</label><input id="customBrandIcon" class="input" type="file" accept="image/png,image/jpeg,image/webp"><span class="hint">PNG/JPG/WebP до 512 КБ. Применяется в шапке приложения.</span></div>
+          </div>
+          <div class="card"><div class="card-title">Изменить пароль</div><form id="passwordForm"><div class="field"><label>Текущий пароль</label><input id="currentPassword" class="input" type="password" autocomplete="current-password" required></div><div class="field"><label>Новый пароль (минимум 6 символов)</label><input id="newPassword" class="input" type="password" minlength="6" autocomplete="new-password" required></div><button class="btn" type="submit">Изменить пароль</button><div id="passwordMessage" class="hint" style="margin-top:10px"></div></form></div>
+          </div>
+          <div class="card" style="margin-top:16px"><div class="card-title">Безопасность и удалённый доступ</div><p class="muted small">Для доступа из любой точки мира установи Tailscale на этот компьютер и телефон, войди в одну учётную запись и включи Tailscale Serve через программу My Cloud Server в Windows. Приложение не открывает файловый порт в публичный интернет.</p><div class="hint">HTTPS для удалённого подключения обеспечивает Tailscale Serve. Пароль My Cloud Server остаётся дополнительным уровнем защиты.</div><div class="notice install-note"><strong>Установить на телефон без панели браузера</strong><br>iPhone: открой адрес в Safari → «Поделиться» → «На экран Домой». Android: открой в Chrome → меню ⋮ → «Установить приложение» или «Добавить на главный экран». После запуска с иконки облако откроется в отдельном окне без адресной строки браузера.<br><button id="installPwaBtn" class="btn primary hidden" style="margin-top:10px" type="button">Установить приложение</button><span id="installPwaHelp" class="hint" style="display:block;margin-top:8px"></span></div></div>
+        <div class="card" style="margin-top:16px">
+            <div class="card-title">Безопасность и активные сессии</div>
+            <p class="muted small">Просмотр устройств, с которых выполнен вход. Можно завершить отдельную сессию или выйти со всех устройств.</p>
+            <div class="row-actions" style="margin:12px 0"><button class="btn ghost" id="refreshSessions">↻ Обновить сессии</button><button class="btn danger" id="revokeAllSessions">Выйти со всех устройств</button></div>
+            <div class="table-wrap"><table class="file-table"><thead><tr><th>Устройство / браузер</th><th>IP</th><th>Последняя активность</th><th>Статус</th><th></th></tr></thead><tbody id="sessionRows"><tr><td colspan="5" class="empty">Загрузка...</td></tr></tbody></table></div>
+          </div></section>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+  <div id="widgetHoldHint"></div>
+  <div id="brandGalleryModal" class="widget-add-modal hidden" role="dialog" aria-modal="true" aria-label="Каталог иконок приложения"><div class="widget-add-panel brand-gallery-panel"><div class="card-title">Каталог иконок · 30 вариантов <button class="widget-tool" id="closeBrandGallery" style="float:right">×</button></div><p class="muted small">Выбери понравившийся вариант облака. Выбор сохраняется в этом браузере.</p><div id="brandGalleryGrid" class="brand-gallery-grid"></div></div></div>
+  <div id="previewModal" class="preview-modal hidden" role="dialog" aria-modal="true" aria-label="Предпросмотр файла">
+    <div class="preview-backdrop" data-preview-close></div>
+    <section class="preview-card">
+      <header class="preview-head"><div class="preview-title" id="previewTitle">Предпросмотр</div><a id="previewDownload" class="btn ghost" href="#" download>↓ Скачать</a><button id="previewClose" class="btn ghost" type="button" aria-label="Закрыть">✕</button></header>
+      <div id="previewBody" class="preview-body"></div>
+    </section>
+  </div>
+  <div id="newFolderModal" class="preview-modal hidden" role="dialog" aria-modal="true" aria-labelledby="newFolderTitle">
+    <div class="preview-backdrop" data-folder-close></div>
+    <section class="preview-card folder-dialog-card">
+      <header class="preview-head"><div class="preview-title" id="newFolderTitle">Создать новую папку</div><button id="folderClose" class="btn ghost" type="button" aria-label="Закрыть">✕</button></header>
+      <form id="newFolderForm" class="folder-form">
+        <p class="muted small" style="margin:0">Папка будет создана в текущем хранилище и текущем каталоге.</p>
+        <div class="field" style="margin:0"><label for="folderName">Название папки</label><input id="folderName" class="input" type="text" minlength="1" maxlength="120" autocomplete="off" placeholder="Например, Фотографии" required></div>
+        <div id="folderError" class="folder-error" role="alert" aria-live="polite"></div>
+        <div class="folder-actions"><button id="folderCancel" class="btn ghost" type="button">Отмена</button><button id="folderCreate" class="btn primary" type="submit">Создать папку</button></div>
+      </form>
+    </section>
+  </div>
+<script>
+  const $ = id => document.getElementById(id);
+  let csrf = '', currentPage = 'dashboard', currentRoot = 0, currentPath = '', roots = [], currentUser = null, fileEntries = [];
+  const fmt = n => { if(n===null||n===undefined)return '—'; const u=['Б','КБ','МБ','ГБ','ТБ','ПБ']; let i=0,v=Number(n); while(v>=1024&&i<u.length-1){v/=1024;i++} return (i===0?Math.round(v):v.toFixed(1))+' '+u[i] };
+  const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function showToast(message){$('toast').textContent=message;$('toast').classList.remove('hidden');clearTimeout(showToast.t);showToast.t=setTimeout(()=>$('toast').classList.add('hidden'),3200)}
+  function readCookie(name){return document.cookie.split('; ').find(x=>x.startsWith(name+'='))?.split('=').slice(1).join('=')||''}
+  async function api(url, options={}){
+    const headers=new Headers(options.headers||{}); if(options.method&&options.method!=='GET') headers.set('X-CSRF-Token',decodeURIComponent(readCookie('mcs_csrf')));
+    const res=await fetch(url,{...options,headers,credentials:'same-origin'}); let data;
+    const type=res.headers.get('content-type')||''; if(type.includes('application/json')) data=await res.json(); else data=await res.text();
+    if(res.status===401 && !url.includes('/api/login') && !url.includes('/api/setup')){showAuth(false);throw new Error('Сессия завершена. Войди снова.')}
+    if(!res.ok) throw new Error(data?.detail||data?.message||('Ошибка '+res.status)); return data;
+  }
+  function showAuth(setup){$('authView').classList.remove('hidden');$('appView').classList.add('hidden');$('setupPanel').classList.toggle('hidden',!setup);$('loginPanel').classList.toggle('hidden',setup)}
+  function showApp(){ $('authView').classList.add('hidden');$('appView').classList.remove('hidden');const name=currentUser?.display_name||currentUser?.username||'admin';$('currentUserName').textContent=name+' · '+(currentUser?.role==='admin'?'администратор':'пользователь');$('currentUserAvatar').textContent=(name.trim()[0]||'A').toUpperCase();document.querySelectorAll('[data-admin]').forEach(el=>el.classList.toggle('admin-locked',currentUser?.role!=='admin')); }
+  async function init(){try{const s=await api('/api/auth/status');document.documentElement.style.setProperty('--accent',s.accent||'#8b5cf6');document.documentElement.style.setProperty('--accent-foreground',accentForeground(s.accent||'#8b5cf6'));if(s.setup_required){showAuth(true)}else if(s.authenticated){currentUser=s.current_user||{username:'admin',display_name:'Администратор',role:'admin'};csrf=readCookie('mcs_csrf');showApp();await loadAll()}else showAuth(false);if(currentUser){const requested=new URLSearchParams(location.search).get('page');if(requested&&pageNames[requested])setPage(requested)}}catch(e){showToast(e.message)}}
+  $('setupForm').addEventListener('submit',async e=>{e.preventDefault();$('setupError').textContent='';let p=$('setupPassword').value;if(p!==$('setupPassword2').value){$('setupError').textContent='Пароли не совпадают.';return}try{await api('/api/setup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:p})});csrf=readCookie('mcs_csrf');currentUser={username:'admin',display_name:'Администратор',role:'admin'};showApp();await loadAll();showToast('Облако создано. Пароль администратора сохранён в виде хеша.')}catch(err){$('setupError').textContent=err.message}});
+  $('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginError').textContent='';try{await api('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('loginUsername').value.trim(),password:$('loginPassword').value})});csrf=readCookie('mcs_csrf');const profile=await api('/api/account/profile');currentUser=profile;showApp();await loadAll()}catch(err){$('loginError').textContent=err.message}});
+  $('logoutBtn').addEventListener('click',async()=>{try{await api('/api/logout',{method:'POST'});}catch(e){} location.reload()});
+  async function loadAll(){await Promise.all([loadDashboard(),loadSettings()])}
+  const pageNames={dashboard:'Обзор',files:'Файлы',trash:'Корзина',storage:'Хранилище',activity:'Активность',users:'Пользователи',settings:'Настройки'};
+  const pageOrder=['dashboard','files','trash','storage','activity','users','settings'];
+  function setPage(page){if(page==='users'&&currentUser?.role!=='admin'){showToast('Раздел доступен только администратору');return}if(!pageNames[page])return;const previous=currentPage;currentPage=page;document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('.page-view').forEach(section=>{section.classList.add('hidden');section.classList.remove('page-enter-forward','page-enter-back')});const next=$('page-'+page);next.classList.remove('hidden');void next.offsetWidth;next.classList.add(pageOrder.indexOf(page)>=pageOrder.indexOf(previous)?'page-enter-forward':'page-enter-back');setTimeout(()=>next.classList.remove('page-enter-forward','page-enter-back'),380);$('topTitle').textContent=pageNames[page];$('sidebar').classList.remove('open');if(page==='files')loadFiles();if(page==='trash')loadTrash();if(page==='storage'){loadStorage();loadDiskHealth();}if(page==='dashboard')loadDashboard();if(page==='settings'){loadSettings();loadSessions();}if(page==='activity')loadActivity();if(page==='users')loadUsers()}
+  document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));$('mobileMenu').addEventListener('click',()=>$('sidebar').classList.toggle('open'));
+
+  // Dashboard monitor ordering is saved per browser and restored on next visit.
+  const monitorOrderKey='mcs.monitorOrder.v1';
+  function applyMonitorOrder(){
+    const grid=$('resourceGrid'); if(!grid)return;
+    let order=[];try{order=JSON.parse(localStorage.getItem(monitorOrderKey)||'[]')}catch(_){}
+    const items=[...grid.querySelectorAll('.resource-item[data-monitor-id]')];
+    const byId=new Map(items.map(el=>[el.dataset.monitorId,el]));
+    order.filter(id=>byId.has(id)).forEach(id=>grid.appendChild(byId.get(id)));
+    items.forEach(el=>{if(!order.includes(el.dataset.monitorId))grid.appendChild(el)});
+  }
+  function saveMonitorOrder(){
+    const grid=$('resourceGrid');if(!grid)return;
+    localStorage.setItem(monitorOrderKey,JSON.stringify([...grid.querySelectorAll('.resource-item[data-monitor-id]')].map(el=>el.dataset.monitorId)));
+  }
+  function initMonitorDrag(){return; /* widget rearrangement disabled */
+    const grid=$('resourceGrid');if(!grid||grid.dataset.dragReady)return;grid.dataset.dragReady='1';
+    let dragged=null;
+    grid.addEventListener('dragstart',e=>{
+      const item=e.target.closest('.resource-item[data-monitor-id]');if(!item)return;
+      dragged=item;item.classList.add('is-dragging');e.dataTransfer.effectAllowed='move';
+      e.dataTransfer.setData('text/plain',item.dataset.monitorId);
+    });
+    grid.addEventListener('dragover',e=>{
+      if(!dragged)return;e.preventDefault();const target=e.target.closest('.resource-item[data-monitor-id]');
+      if(!target||target===dragged)return;
+      const r=target.getBoundingClientRect();const after=(e.clientY-r.top)>r.height/2;
+      grid.insertBefore(dragged,after?target.nextSibling:target);
+    });
+    grid.addEventListener('drop',e=>{if(dragged){e.preventDefault();saveMonitorOrder()}});
+    grid.addEventListener('dragend',()=>{if(dragged)dragged.classList.remove('is-dragging');dragged=null;saveMonitorOrder()});
+    applyMonitorOrder();
+  }
+  initMonitorDrag();
+
+  let dashboardRequest=null,fileCountRetryTimer=null;
+  function loadDashboard(){
+    if(dashboardRequest)return dashboardRequest;
+    const setText=(id,value)=>{const el=$(id);if(el)el.textContent=value};
+    const setWidth=(id,value)=>{const el=$(id);if(el)el.style.width=value};
+    const setHTML=(id,value)=>{const el=$(id);if(el)el.innerHTML=value};
+    dashboardRequest=(async()=>{try{
+      const d=await api('/api/dashboard');
+      const uptimeLabel=sec=>{sec=Math.max(0,Math.floor(sec||0));const days=Math.floor(sec/86400),hours=Math.floor((sec%86400)/3600),mins=Math.floor((sec%3600)/60);return (days?days+' д ':'')+hours+' ч '+mins+' мин'};
+      const rateLabel=v=>{v=Number(v)||0;return v>=1048576?(v/1048576).toFixed(1)+' МБ/с':v>=1024?(v/1024).toFixed(0)+' КБ/с':v.toFixed(0)+' Б/с'};
+      setText('dashServerStatus','Онлайн');
+      setText('dashServerVersion','Версия '+(d.version||'—'));
+      setText('dashServerUptime','Время работы: '+uptimeLabel(d.uptime_seconds));
+      setText('dashCpuValue',Math.round(d.cpu||0)+'%');setWidth('dashCpuBar',Math.max(0,Math.min(100,d.cpu||0))+'%');
+      setText('dashRamValue',Math.round(d.ram_percent||0)+'%');setWidth('dashRamBar',Math.max(0,Math.min(100,d.ram_percent||0))+'%');
+      setText('dashRamDetail',fmt(d.ram_used)+' из '+fmt(d.ram_total));
+      const gpuDetail=d.gpu||{};
+      setText('dashGpuValue',gpuDetail.available?Math.round(gpuDetail.percent||0)+'%':'Н/Д');
+      setWidth('dashGpuBar',gpuDetail.available?Math.max(0,Math.min(100,gpuDetail.percent||0))+'%':'0%');
+      setText('dashGpuDetail',gpuDetail.available?'Видеопамять '+Math.round(gpuDetail.memory_used||0)+' / '+Math.round(gpuDetail.memory_total||0)+' МБ':'Метрики видеокарты недоступны');
+      setText('dashNetDown','↓ '+rateLabel(d.net_down));setText('dashNetUp','↑ '+rateLabel(d.net_up));
+      setText('dashUptime',uptimeLabel(d.uptime_seconds));
+      setText('dashBootTime',d.boot_time?new Date(d.boot_time*1000).toLocaleString():'—');
+      setText('dashFileCount',d.files==null?'Сканирование…':Number(d.files).toLocaleString('ru-RU'));
+      setText('dashStoragePercent',Math.round(d.disk_percent||0)+'%');
+      setText('dashStorageFree',fmt(d.storage.free));
+      setWidth('dashStorageBar',(d.storage.total?d.storage.used/d.storage.total*100:0)+'%');
+      setText('dashStorageText','Занято '+fmt(d.storage.used)+' из '+fmt(d.storage.total));
+      setText('dashDiskCount','Подключённых хранилищ: '+((d.storage.roots||[]).length));
+      try{
+        const trashData=await api('/api/trash');
+        const trashItems=trashData.items||[];
+        setText('dashTrashCount',trashItems.length.toLocaleString('ru-RU'));
+        setText('dashTrashExpiry','Файлы хранятся '+(trashData.retention_days||10)+' дней');
+        const preview=$('dashTrashPreview');
+        if(preview)preview.innerHTML=trashItems.length?trashItems.slice(0,3).map(item=>`<div class="trash-preview-row"><span class="trash-preview-name">${esc(item.name)}</span><span class="widget-sub">${esc(item.deleted_by_name||item.deleted_by||'—')}</span></div>`).join(''):'<div class="widget-sub">Корзина пуста — удалённых файлов нет.</div>';
+      }catch(_){setText('dashTrashCount','Н/Д');setText('dashTrashExpiry','Не удалось получить данные корзины')}
+
+      setText('statTotal',fmt(d.storage.total));setText('statFree',fmt(d.storage.free));
+      setText('statFiles',d.files===null?'Сканирование…':Number(d.files).toLocaleString('ru-RU'));setText('statUsed',fmt(d.storage.used));
+      const wideStats=$('statsWideDetails');
+      if(wideStats&&$('statsWidget')?.classList.contains('size-wide')){
+        const roots=d.storage.roots||[];
+        wideStats.hidden=false;
+        wideStats.innerHTML=(roots.length?roots.map(r=>`<div class="stats-drive"><div class="stats-drive-head"><span><img class="metric-image" src="/icons/ui/hard-drive.png" alt=""> ${esc(r.name)}</span><strong>${fmt(r.total)}</strong></div><div class="progress" style="margin-top:9px"><span style="width:${r.total?Math.max(0,Math.min(100,100*r.used/r.total)):0}%"></span></div><small>${fmt(r.used)} занято · ${fmt(r.free)} свободно</small></div>`).join(''):'<div class="empty">Подключённых дисков пока нет.</div>')+`<div class="stats-wide-summary"><span>Файлов: ${d.files==null?'Сканирование…':Number(d.files).toLocaleString('ru-RU')}</span><span>Всего: ${fmt(d.storage.total)}</span><span>Свободно: ${fmt(d.storage.free)}</span><span>Занято: ${fmt(d.storage.used)}</span></div>`;
+      }else if(wideStats){wideStats.hidden=true;wideStats.innerHTML=''}
+
+      if(d.files_scanning){clearTimeout(fileCountRetryTimer);fileCountRetryTimer=setTimeout(()=>{if(currentPage==='dashboard'&&document.visibilityState==='visible')loadDashboard()},5000)}else clearTimeout(fileCountRetryTimer);
+      setText('statCpu',Math.round(d.cpu)+'%');setWidth('cpuBar',Math.max(0,Math.min(100,d.cpu))+'%');
+      setText('ramPercent',Math.round(d.ram_percent)+'%');setWidth('ramBar',Math.max(0,Math.min(100,d.ram_percent))+'%');setText('statRam',fmt(d.ram_used)+' / '+fmt(d.ram_total));
+      setText('diskPercent',Math.round(d.disk_percent||0)+'%');setWidth('diskBar',Math.max(0,Math.min(100,d.disk_percent||0))+'%');
+      const rate=v=>{v=Number(v)||0;return v>=1048576?(v/1048576).toFixed(1)+' MB/s':v>=1024?(v/1024).toFixed(0)+' KB/s':v.toFixed(0)+' B/s'};
+      setText('netDown','↓ '+rate(d.net_down));setText('netUp','↑ '+rate(d.net_up));setText('netRate','Сеть');
+      const gpu=d.gpu||{};setText('statConnection','Онлайн');setText('statConnectionFoot','Сервер отвечает · '+(d.version||'My Cloud Server'));setText('gpuPercent',gpu.available?Math.round(gpu.percent)+'%':'Н/Д');setWidth('gpuBar',gpu.available?Math.max(0,Math.min(100,gpu.percent))+'%':'0%');
+      setText('gpuMemory',gpu.available?'Память GPU '+Math.round(gpu.memory_used)+' / '+Math.round(gpu.memory_total)+' MB':'GPU-метрики недоступны (нужен nvidia-smi)');
+      if(d.uptime_seconds!=null){const sec=Math.max(0,Math.floor(d.uptime_seconds));const days=Math.floor(sec/86400),hours=Math.floor((sec%86400)/3600),mins=Math.floor((sec%3600)/60);setText('systemUptime',(days?days+' д ':'')+hours+' ч '+mins+' мин');setText('systemBootTime','Последний запуск: '+new Date(d.boot_time*1000).toLocaleString())}
+      setText('usedText',fmt(d.storage.used));setText('freeText',fmt(d.storage.free));setWidth('usedBar',(d.storage.total?d.storage.used/d.storage.total*100:0)+'%');
+      setHTML('rootUsage',(d.storage.roots||[]).map(r=>`<div class="storage-line"><div class="root-head"><span class="root-name">${esc(r.name)}</span><span class="root-amount">${fmt(r.free)} свободно</span></div><div class="progress" style="margin-top:8px"><span style="width:${r.total?100*r.used/r.total:0}%"></span></div><div class="root-path">${esc(r.path)}</div></div>`).join(''));
+      setHTML('recentActivity',(d.history||[]).length?d.history.map(h=>`<div class="activity-row"><div style="min-width:0"><div class="activity-name">${esc(h.action)} · ${esc(h.name)}</div><div class="activity-meta">${esc(h.display_name||h.actor||'Ранее')} · ${new Date(h.time).toLocaleString()}</div></div><div class="activity-meta">${fmt(h.size)}</div></div>`).join(''):'<div class="empty">Пока нет операций</div>');
+    }catch(e){showToast(e.message)}finally{dashboardRequest=null}})();
+    return dashboardRequest;
+  }
+  async function loadStorage(){try{const s=await api('/api/storage');roots=s.roots;$('storageCards').innerHTML=s.roots.map(r=>`<div class="card"><div class="card-title"><span>${esc(r.name)}</span><span class="accent">Диск ${r.id+1}</span></div><div class="root-path" style="margin-bottom:18px">${esc(r.path)}</div><div class="progress-row"><span>Использовано</span><strong>${fmt(r.used)}</strong></div><div class="progress"><span style="width:${r.total?100*r.used/r.total:0}%"></span></div><div class="progress-row"><span>Свободно</span><strong>${fmt(r.free)}</strong></div><div class="hint">Объём диска: ${fmt(r.total)}</div></div>`).join('');$('rootSelect').innerHTML=s.roots.map(r=>`<option value="${r.id}">${esc(r.name)} · ${fmt(r.free)} свободно</option>`).join('');$('rootSelect').value=String(currentRoot<roots.length?currentRoot:0)}catch(e){showToast(e.message)}}
+  async function loadDiskHealth(){
+    const target=$('diskHealthCards');if(!target)return;
+    target.innerHTML='<div class="card muted">Проверка состояния...</div>';
+    try{
+      const data=await api('/api/storage/health');
+      target.innerHTML=(data.disks||[]).map(d=>{
+        const state=d.status==='error'?'error':d.status==='warning'?'warning':'';
+        const label=d.status==='error'?'Недоступен':d.status==='warning'?'Внимание':'Доступен';
+        return `<div class="card"><div class="card-title">${esc(d.name||('Диск '+(d.root+1)))}</div><div class="health-status"><span class="health-dot ${state}"></span>${label}</div><div class="root-path">${esc(d.path||'')}</div>${d.exists?`<div class="progress-row"><span>Свободно</span><strong>${fmt(d.free)}</strong></div><div class="progress"><span style="width:${d.total?100*d.used/d.total:0}%"></span></div><div class="hint">Использовано ${fmt(d.used)} из ${fmt(d.total)}</div>`:''}<div class="hint">${(d.warnings||[]).map(esc).join(' ')||'Критических предупреждений по объёму нет.'}</div><div class="hint">${esc(d.smart_status||'SMART не проверен')}</div></div>`;
+      }).join('')||'<div class="card empty">Диски не настроены.</div>';
+      if((data.physical_disks||[]).length){
+        target.innerHTML+=(data.physical_disks||[]).map(d=>`<div class="card"><div class="card-title">${esc(d.name)}</div><div class="health-status"><span class="health-dot ${d.status==='ok'?'':'warning'}"></span>${esc(d.health)}</div><div class="hint">Состояние: ${esc(d.operational||'—')} · ${fmt(d.size)}</div></div>`).join('');
+      }
+    }catch(e){target.innerHTML=`<div class="card empty">${esc(e.message)}</div>`}
+  }
+  $('rootSelect').addEventListener('change',()=>{currentRoot=Number($('rootSelect').value);currentPath='';loadFiles()});$('refreshStorage').addEventListener('click',loadStorage);$('refreshDiskHealth')?.addEventListener('click',loadDiskHealth);$('refreshFiles').addEventListener('click',loadFiles);
+  // Folder creation: the toolbar button is wired explicitly and uses the same
+  // authenticated API/CSRF flow as other state-changing actions.
+  const newFolderModal=$('newFolderModal');
+  const newFolderForm=$('newFolderForm');
+  function openNewFolderDialog(){
+    $('folderError').textContent='';
+    $('folderName').value='';
+    newFolderModal.classList.remove('hidden');
+    document.body.style.overflow='hidden';
+    requestAnimationFrame(()=>$('folderName').focus());
+  }
+  function closeNewFolderDialog(){
+    newFolderModal.classList.add('hidden');
+    document.body.style.overflow='';
+  }
+  $('newFolderBtn').addEventListener('click',openNewFolderDialog);
+  $('folderClose').addEventListener('click',closeNewFolderDialog);
+  $('folderCancel').addEventListener('click',closeNewFolderDialog);
+  newFolderModal.querySelectorAll('[data-folder-close]').forEach(el=>el.addEventListener('click',closeNewFolderDialog));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!newFolderModal.classList.contains('hidden'))closeNewFolderDialog()});
+  newFolderForm.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const name=$('folderName').value.trim();
+    if(!name){$('folderError').textContent='Введи название папки.';$('folderName').focus();return;}
+    const button=$('folderCreate');
+    button.disabled=true;button.textContent='Создание…';$('folderError').textContent='';
+    try{
+      await api('/api/folder',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({root:currentRoot,path:currentPath,name})});
+      closeNewFolderDialog();
+      await loadFiles();
+      await Promise.all([loadDashboard(),loadActivity()]);
+      showToast('Папка «'+name+'» создана.');
+    }catch(err){
+      $('folderError').textContent=err.message||'Не удалось создать папку.';
+      $('folderName').focus();
+    }finally{
+      button.disabled=false;button.textContent='Создать папку';
+    }
+  });
+  function renderBreadcrumb(){const parts=currentPath?currentPath.split('/'):[];let html='<button data-path="">Корень</button>';let accum='';for(const p of parts){accum=accum?accum+'/'+p:p;html+=' / <button data-path="'+esc(accum)+'">'+esc(p)+'</button>'}$('breadcrumb').innerHTML=html;$('breadcrumb').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{currentPath=b.dataset.path;loadFiles()}))}
+  function fileGlyph(kind,ext=''){
+    const iconMap={disk_image:'optical-disc',folder:'folder',installer:ext==='exe'?'exe':null,archive:ext==='7z'?'7z':ext==='zip'?'zip':null,floppy_disk:['flp','ima','vfd'].includes(ext)?'floppy-disk':null};
+    const icon=iconMap[kind];
+    if(icon)return `<img class="file-type-icon" src="/icons/ui/${icon}.png" alt="" aria-hidden="true">`;
+    return ({image:'▧',audio:'♫',video:'▶',pdf:'▤',document:'▤',spreadsheet:'▥',presentation:'▧',file:'•'})[kind]||'•'
+  }
+  function thumbnailUrl(path){return '/api/thumbnail?root='+currentRoot+'&path='+encodeURIComponent(path)}
+  function previewUrl(path){return '/api/preview?root='+currentRoot+'&path='+encodeURIComponent(path)}
+  function previewFile(file){
+    const kind=file.kind||'file';
+    if(!['image','audio','video','pdf'].includes(kind)){
+      location.href='/api/download?root='+currentRoot+'&path='+encodeURIComponent(file.path);
+      return;
+    }
+    $('previewTitle').textContent=file.name;
+    $('previewDownload').href='/api/download?root='+currentRoot+'&path='+encodeURIComponent(file.path);
+    const url=previewUrl(file.path), body=$('previewBody');
+    if(kind==='image'){
+      body.innerHTML=`<img class="preview-image" src="${url}" alt="${esc(file.name)}">`;
+    }else if(kind==='audio'){
+      body.innerHTML=`<div class="preview-audio-wrap"><img class="preview-cover" src="${thumbnailUrl(file.path)}" alt="Обложка" onerror="this.style.display='none'"><audio class="preview-media" controls preload="metadata" src="${url}"></audio></div>`;
+    }else if(kind==='video'){
+      body.innerHTML=`<video class="preview-media" controls playsinline preload="metadata" src="${url}"></video>`;
+    }else{
+      body.innerHTML=`<iframe class="preview-pdf" title="${esc(file.name)}" src="${url}"></iframe>`;
+    }
+    $('previewModal').classList.remove('hidden');
+    document.body.style.overflow='hidden';
+  }
+  function closePreview(){
+    const body=$('previewBody');
+    body.querySelectorAll('audio,video').forEach(media=>{try{media.pause();media.removeAttribute('src');media.load()}catch(e){}});
+    body.innerHTML='';$('previewModal').classList.add('hidden');document.body.style.overflow='';
+  }
+  $('previewClose').addEventListener('click',closePreview);
+  $('previewModal').querySelectorAll('[data-preview-close]').forEach(el=>el.addEventListener('click',closePreview));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('previewModal').classList.contains('hidden'))closePreview()});
+  function renderFileEntries(){
+    const query=($('fileSearch')?.value||'').trim().toLocaleLowerCase('ru-RU');
+    const sort=$('fileSort')?.value||'name';
+    let rows=fileEntries.filter(f=>!query||f.name.toLocaleLowerCase('ru-RU').includes(query));
+    rows.sort((a,b)=>{if(a.is_dir!==b.is_dir)return a.is_dir?-1:1;if(sort==='newest')return new Date(b.modified)-new Date(a.modified);if(sort==='largest')return (b.size||0)-(a.size||0);return a.name.localeCompare(b.name,'ru',{sensitivity:'base'})});
+    $('fileCount').textContent=rows.length+' из '+fileEntries.length;
+    $('fileRows').innerHTML=rows.length?rows.map((f,i)=>{
+      const kind=f.is_dir?'folder':(f.kind||'file');
+      const thumb=(kind==='image'||kind==='audio')?`<img class="file-thumb" loading="lazy" decoding="async" fetchpriority="low" src="${thumbnailUrl(f.path)}" alt="" onerror="this.remove()">`:'';
+      const ext=(f.name.split('.').pop()||'').toLowerCase();const glyphKind=ext==='exe'?'installer':['flp','ima','vfd'].includes(ext)?'floppy_disk':kind;const fallback=`<span class="file-symbol-fallback">${fileGlyph(glyphKind,ext)}</span>`;
+      const canDelete=currentUser?.role==='admin'||(!f.is_dir&&f.uploaded_by_username===currentUser?.username);
+      return `<tr class="file-row ${f.is_dir?'folder-row':''}" style="--row-index:${i}"><td><div class="file-name">${f.is_dir?`<button class="file-open folder-open" type="button" data-open="${esc(f.path)}" aria-label="Открыть папку ${esc(f.name)}"><span class="file-symbol" data-kind="folder">${fallback}</span><span class="file-label">${esc(f.name)}</span></button>`:`<button class="file-open" type="button" data-preview-file="${esc(f.path)}" data-kind="${kind}" data-name="${esc(f.name)}"><span class="file-symbol" data-kind="${kind}">${thumb}${fallback}</span><span class="file-label">${esc(f.name)}</span></button>`}</div></td><td>${f.is_dir?'—':fmt(f.size)}</td><td>${new Date(f.modified).toLocaleDateString()}</td><td>${f.is_dir?'—':esc(f.uploaded_by||'—')}</td><td><div class="row-actions">${!f.is_dir?`<button class="mini-btn" data-download="${esc(f.path)}" title="Скачать">↓</button>`:''}${canDelete?`<button class="mini-btn" data-delete="${esc(f.path)}" data-dir="${f.is_dir?'1':'0'}">Удалить</button>`:''}</div></td></tr>`;
+    }).join(''):'<tr><td colspan="5" class="empty">'+(query?'Ничего не найдено.':'Папка пуста. Загрузи первый файл.')+'</td></tr>';
+    $('fileRows').querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{currentPath=b.dataset.open;loadFiles()}));
+    $('fileRows').querySelectorAll('[data-preview-file]').forEach(b=>b.addEventListener('click',()=>previewFile({path:b.dataset.previewFile,kind:b.dataset.kind,name:b.dataset.name})));
+    $('fileRows').querySelectorAll('[data-download]').forEach(b=>b.addEventListener('click',()=>{location.href='/api/download?root='+currentRoot+'&path='+encodeURIComponent(b.dataset.download)}));
+    $('fileRows').querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>deletePath(b.dataset.delete,b.dataset.dir==='1')));
+  }
+  async function loadFiles(){if($('page-files').classList.contains('hidden')&&currentPage!=='files')return;try{const d=await api('/api/files?root='+currentRoot+'&path='+encodeURIComponent(currentPath));fileEntries=d.entries;renderBreadcrumb();renderFileEntries()}catch(e){$('fileRows').innerHTML='<tr><td colspan="5" class="empty">'+esc(e.message)+'</td></tr>'}}
+  let fileSearchTimer=null;$('fileSearch').addEventListener('input',()=>{clearTimeout(fileSearchTimer);fileSearchTimer=setTimeout(renderFileEntries,90)});$('fileSort').addEventListener('change',renderFileEntries);
+  function uploadWithProgress(url,file,onProgress){return new Promise((resolve,reject)=>{const form=new FormData();form.append('file',file,file.name);const xhr=new XMLHttpRequest();xhr.open('POST',url,true);xhr.withCredentials=true;const token=readCookie('mcs_csrf');if(token)xhr.setRequestHeader('X-CSRF-Token',decodeURIComponent(token));xhr.upload.addEventListener('progress',e=>{if(e.lengthComputable)onProgress(Math.round(e.loaded/e.total*100))});xhr.onload=()=>{let data={};try{data=JSON.parse(xhr.responseText||'{}')}catch(e){}if(xhr.status>=200&&xhr.status<300)resolve(data);else reject(new Error(data.detail||('Ошибка '+xhr.status)))};xhr.onerror=()=>reject(new Error('Соединение прервано во время загрузки.'));xhr.send(form)})}
+  async function uploadFiles(files){files=[...files];if(!files.length)return;$('uploadProgressWrap').classList.remove('hidden');for(let i=0;i<files.length;i++){const f=files[i];$('uploadProgressName').textContent=`${i+1}/${files.length} · ${f.name}`;$('uploadProgressPercent').textContent='0%';$('uploadProgressBar').style.width='0%';try{const query=$('autoPool').checked?'?path='+encodeURIComponent(currentPath):'?root='+currentRoot+'&path='+encodeURIComponent(currentPath);const result=await uploadWithProgress('/api/upload'+query,f,p=>{$('uploadProgressPercent').textContent=p+'%';$('uploadProgressBar').style.width=p+'%'});currentRoot=result.root;$('rootSelect').value=String(currentRoot);$('uploadStatus').textContent=`Загружено: ${result.name} (${fmt(result.size)}) · диск ${result.root+1}`;showToast('Файл загружен: '+result.name)}catch(err){$('uploadStatus').textContent='Ошибка: '+err.message;showToast(err.message);break}}$('uploadProgressWrap').classList.add('hidden');await loadFiles();await loadDashboard();await loadActivity()}
+  $('uploadInput').addEventListener('change',async e=>{await uploadFiles(e.target.files);e.target.value=''});
+  const dropZone=$('dropZone');['dragenter','dragover'].forEach(name=>dropZone.addEventListener(name,e=>{e.preventDefault();dropZone.classList.add('dragover')}));['dragleave','drop'].forEach(name=>dropZone.addEventListener(name,e=>{e.preventDefault();dropZone.classList.remove('dragover')}));dropZone.addEventListener('drop',e=>uploadFiles(e.dataTransfer?.files||[]));
+  $('openTrashFromDashboard')?.addEventListener('click',()=>{const nav=document.querySelector('[data-page="trash"]');if(nav)nav.click()});
+  async function loadTrash(){
+    const body=$('trashRows');if(!body)return;
+    $('trashTable')?.classList.toggle('cards-mode',currentAppearance.file_view==='cards');
+    try{
+      const data=await api('/api/trash');
+      const items=data.items||[];
+      body.innerHTML=items.length?items.map(item=>{
+        const expiry=new Date(new Date(item.deleted_at).getTime()+10*86400000);
+        const root=Number(item.root)||0;
+        return `<tr class="file-row"><td data-label="Название"><strong class="trash-item-name">${esc(item.name)}</strong>${item.is_dir?'<small class="file-kind-hint">Папка</small>':'<small class="file-kind-hint">Файл</small>'}</td><td data-label="Исходное расположение">${esc(item.original_path||'—')}</td><td data-label="Удалил">${esc(item.deleted_by_name||item.deleted_by||'—')}</td><td data-label="Дата удаления">${new Date(item.deleted_at).toLocaleString()}<small class="file-kind-hint">Удалится: ${expiry.toLocaleDateString()}</small></td><td data-label="Размер">${item.is_dir?'—':fmt(item.size)}</td><td data-label="Действия"><div class="row-actions"><button class="mini-btn" data-trash-restore="${esc(item.id)}" data-root="${root}">Восстановить</button>${currentUser?.role==='admin'?`<button class="mini-btn danger" data-trash-delete="${esc(item.id)}" data-root="${root}">Удалить навсегда</button>`:''}</div></td></tr>`;
+      }).join(''):'<tr><td colspan="6" class="empty">Корзина пуста.</td></tr>';
+      $('trashSummary').textContent=`Объектов: ${items.length}. Срок хранения — ${data.retention_days} дней. Корзина общая для всех пользователей.`;
+      body.querySelectorAll('[data-trash-restore]').forEach(b=>b.addEventListener('click',async()=>{
+        try{await api('/api/trash/restore',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:b.dataset.trashRestore,root:Number(b.dataset.root)})});showToast('Объект восстановлен.');await loadTrash();await loadDashboard();await loadActivity();}catch(e){showToast(e.message)}
+      }));
+      body.querySelectorAll('[data-trash-delete]').forEach(b=>b.addEventListener('click',async()=>{
+        if(!confirm('Удалить объект окончательно? Это действие нельзя отменить.'))return;
+        try{await api('/api/trash/delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:b.dataset.trashDelete,root:Number(b.dataset.root)})});showToast('Объект удалён окончательно.');await loadTrash();}catch(e){showToast(e.message)}
+      }));
+    }catch(e){body.innerHTML=`<tr><td colspan="6" class="empty">${esc(e.message)}</td></tr>`}
+  }
+  $('refreshTrash')?.addEventListener('click',loadTrash);
+  $('emptyTrash')?.addEventListener('click',async()=>{
+    if(!confirm('Окончательно удалить все объекты из общей корзины?'))return;
+    try{await api('/api/trash/empty',{method:'POST'});showToast('Корзина очищена.');await loadTrash();}catch(e){showToast(e.message)}
+  });
+  async function loadSessions(){
+    const body=$('sessionRows');if(!body)return;
+    try{
+      const data=await api('/api/sessions');
+      body.innerHTML=(data.sessions||[]).length?data.sessions.map(s=>`<tr class="file-row"><td><strong>${esc(s.display_name||s.username)}</strong><small class="file-kind-hint">${esc(s.user_agent||'Устройство')}</small></td><td>${esc(s.ip||'—')}</td><td>${new Date(s.last_seen).toLocaleString()}</td><td>${s.current?'<span class="status-pill active">Текущая</span>':'<span class="status-pill">Активна</span>'}</td><td><button class="mini-btn danger" data-session-revoke="${esc(s.sid)}">Завершить</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">Активных сессий нет.</td></tr>';
+      body.querySelectorAll('[data-session-revoke]').forEach(b=>b.addEventListener('click',async()=>{
+        if(!confirm('Завершить выбранную сессию?'))return;
+        try{await api('/api/sessions/revoke',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sid:b.dataset.sessionRevoke})});showToast('Сессия завершена.');await loadSessions();}catch(e){showToast(e.message)}
+      }));
+    }catch(e){body.innerHTML=`<tr><td colspan="5" class="empty">${esc(e.message)}</td></tr>`}
+  }
+  $('refreshSessions')?.addEventListener('click',loadSessions);
+  $('revokeAllSessions')?.addEventListener('click',async()=>{
+    if(!confirm('Выйти из аккаунта на всех устройствах, включая это? Потребуется войти снова.'))return;
+    try{await api('/api/sessions/revoke-all',{method:'POST'});location.reload();}catch(e){showToast(e.message)}
+  });
+  async function deletePath(path,isDir){
+    const objectType=isDir?'папку':'файл';
+    if(!confirm(`Переместить ${objectType} «${path.split('/').pop()}» в общую корзину?`))return;
+    try{
+      await api('/api/delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({root:currentRoot,path})});
+      showToast('Объект перемещён в корзину на 10 дней.');
+      await loadFiles();await loadDashboard();await loadActivity();
+    }catch(e){showToast(e.message)}
+  }
+  async function loadActivity(){if(!$('activityRows'))return;try{const d=await api('/api/activity?limit=300');window.activityEntries=d.entries||[];$('activityScope').textContent=d.scope==='all'?'Показаны действия всех аккаунтов.':'Показаны только твои действия.';renderActivity()}catch(e){$('activityRows').innerHTML='<tr><td colspan="5" class="empty">'+esc(e.message)+'</td></tr>'}}
+  function renderActivity(){const query=($('activitySearch')?.value||'').toLocaleLowerCase('ru-RU');const action=$('activityAction')?.value||'';const rows=(window.activityEntries||[]).filter(x=>(!action||x.action===action)&&(!query||[x.display_name,x.actor,x.action,x.name,x.path,x.details].join(' ').toLocaleLowerCase('ru-RU').includes(query)));$('activityRows').innerHTML=rows.length?rows.map(x=>`<tr class="file-row"><td><div class="activity-user"><span class="user-dot">${esc((x.display_name||x.actor||'?').slice(0,1).toUpperCase())}</span><span>${esc(x.display_name||x.actor||'Система')}<small class="file-kind-hint">${esc(x.actor||'')}</small></span></div></td><td>${esc(x.action)}</td><td><strong>${esc(x.name)}</strong>${x.path?`<small class="file-kind-hint">${esc(x.path)}</small>`:''}</td><td>${new Date(x.time).toLocaleString()}</td><td>${fmt(x.size)}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">По этому фильтру событий нет.</td></tr>'}
+  $('refreshActivity').addEventListener('click',loadActivity);$('activitySearch').addEventListener('input',renderActivity);$('activityAction').addEventListener('change',renderActivity);
+  async function loadUsers(){if(currentUser?.role!=='admin')return;try{const d=await api('/api/users');$('usersRows').innerHTML=d.users.length?d.users.map(u=>`<tr><td><strong>${esc(u.username)}</strong></td><td>${esc(u.display_name||u.username)}</td><td><span class="role-pill ${u.role==='admin'?'admin':''}">${u.role==='admin'?'Администратор':'Пользователь'}</span></td><td><span class="status-pill ${u.active?'active':'off'}">${u.active?'Активен':'Отключён'}</span></td><td>${u.username==='admin'?'':`<button class="mini-btn" data-user-toggle="${esc(u.username)}" data-active="${u.active?'1':'0'}">${u.active?'Отключить':'Включить'}</button>`}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">Аккаунтов пока нет.</td></tr>';$('usersRows').querySelectorAll('[data-user-toggle]').forEach(b=>b.addEventListener('click',async()=>{try{await api('/api/users/'+encodeURIComponent(b.dataset.userToggle)+'/active',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({active:b.dataset.active!=='1'})});await loadUsers();showToast('Статус аккаунта обновлён')}catch(e){showToast(e.message)}}))}catch(e){$('usersRows').innerHTML='<tr><td colspan="5" class="empty">'+esc(e.message)+'</td></tr>'}}
+  $('refreshUsers').addEventListener('click',loadUsers);$('createUserForm').addEventListener('submit',async e=>{e.preventDefault();$('createUserMessage').textContent='Создание аккаунта…';try{const result=await api('/api/users',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('newUsername').value.trim(),display_name:$('newDisplayName').value.trim(),password:$('newUserPassword').value,role:$('newUserRole').value})});$('createUserForm').reset();$('createUserMessage').textContent='Аккаунт '+result.user.username+' создан.';await loadUsers();await loadActivity();showToast('Новый аккаунт создан')}catch(e){$('createUserMessage').textContent=e.message}});
+  const defaultAppearance={accent:'#8B5CF6',text_color:'#F4F4F5',subtext_color:'#9999A4',button_color:'#8B5CF6',style_mode:'glass',density:'comfortable',font_size:'normal',radius:'soft',file_view:'list'};
+  let currentAppearance={...defaultAppearance};
+  function accentForeground(hex){
+    const value=(/^#[0-9a-fA-F]{6}$/.test(hex||''))?hex.slice(1):'8B5CF6';
+    const rgb=[0,2,4].map(i=>parseInt(value.slice(i,i+2),16)/255);
+    const linear=rgb.map(c=>c<=0.04045?c/12.92:Math.pow((c+0.055)/1.055,2.4));
+    const luminance=0.2126*linear[0]+0.7152*linear[1]+0.0722*linear[2];
+    const white=1.05/(luminance+0.05), black=(luminance+0.05)/0.05;
+    return black>=white?'#000000':'#FFFFFF';
+  }
+  function updateBrandAssets(accent){
+    const color=(/^#[0-9a-fA-F]{6}$/.test(accent||''))?accent.toUpperCase():'#8B5CF6';
+    const iconUrl=(size)=>`/branding/icon.png?size=${size}&accent=${encodeURIComponent(color)}&v=${color.slice(1)}`;
+    const favicon=$('appFavicon');if(favicon)favicon.href=iconUrl(192);
+    const appleIcon=$('appAppleTouchIcon');if(appleIcon)appleIcon.href=iconUrl(180);
+    const manifest=$('appManifest');if(manifest)manifest.href=`/manifest.webmanifest?accent=${encodeURIComponent(color)}`;
+    const savedBrand=localStorage.getItem('mcs.dashboard.brand.v1');if(!savedBrand){document.querySelectorAll('.brand-icon-img').forEach(img=>{img.src=iconUrl(192)});const preview=$('brandPreviewIcon');if(preview)preview.src=iconUrl(192);}
+  }
+  function applyAppearance(a){
+    const root=document.documentElement;
+    currentAppearance={...defaultAppearance,...a};
+    root.style.setProperty('--accent',currentAppearance.accent);
+    root.style.setProperty('--accent-foreground',accentForeground(currentAppearance.accent));
+    root.style.setProperty('--secondary',currentAppearance.accent);
+    root.style.setProperty('--text',currentAppearance.text_color||'#F4F4F5');
+    root.style.setProperty('--muted',currentAppearance.subtext_color||'#9999A4');
+    root.style.setProperty('--button-color',currentAppearance.button_color||currentAppearance.accent);
+    root.style.setProperty('--button-foreground',accentForeground(currentAppearance.button_color||currentAppearance.accent));
+    root.style.setProperty('--font-scale',currentAppearance.font_size==='small'?'0.90':currentAppearance.font_size==='large'?'1.16':'1');
+    root.dataset.style=currentAppearance.style_mode||'glass';
+    updateBrandAssets(currentAppearance.accent);
+    root.dataset.density=currentAppearance.density;
+    root.dataset.fontSize=currentAppearance.font_size;
+    root.dataset.radius=currentAppearance.radius;
+    const theme=document.querySelector('meta[name="theme-color"]');if(theme)theme.content=getComputedStyle(root).getPropertyValue('--bg').trim()||'#09090b';
+    if($('accentPicker'))$('accentPicker').value=currentAppearance.accent;
+    if($('accentHex'))$('accentHex').value=currentAppearance.accent.toUpperCase();
+    [['textColorPicker','textColorHex','text_color','#F4F4F5'],['subtextColorPicker','subtextColorHex','subtext_color','#9999A4'],['buttonColorPicker','buttonColorHex','button_color',currentAppearance.accent]].forEach(([picker,hex,key,fallback])=>{const value=(currentAppearance[key]||fallback).toUpperCase();if($(picker))$(picker).value=value;if($(hex))$(hex).value=value});
+    if($('styleMode'))$('styleMode').value=currentAppearance.style_mode;
+    if($('densityMode'))$('densityMode').value=currentAppearance.density;
+    if($('fontMode'))$('fontMode').value=currentAppearance.font_size;
+    if($('radiusMode'))$('radiusMode').value=currentAppearance.radius;
+    if($('fileViewMode'))$('fileViewMode').value=currentAppearance.file_view;
+    $('fileTable')?.classList.toggle('cards-mode',currentAppearance.file_view==='cards');
+    $('trashTable')?.classList.toggle('cards-mode',currentAppearance.file_view==='cards');
+  }
+  async function loadSettings(){try{const s=await api('/api/settings');applyAppearance(s)}catch(e){showToast(e.message)}}
+  function setAppearanceColor(field,color){currentAppearance[field]=color;applyAppearance(currentAppearance)}
+  const colorBindings=[['accentPicker','accentHex','accent'],['textColorPicker','textColorHex','text_color'],['subtextColorPicker','subtextColorHex','subtext_color'],['buttonColorPicker','buttonColorHex','button_color']];
+  colorBindings.forEach(([picker,hex,key])=>{if($(picker))$(picker).addEventListener('input',e=>{if($(hex))$(hex).value=e.target.value.toUpperCase();setAppearanceColor(key,e.target.value)});if($(hex))$(hex).addEventListener('input',e=>{if(/^#[0-9a-fA-F]{6}$/.test(e.target.value)){if($(picker))$(picker).value=e.target.value;setAppearanceColor(key,e.target.value)}})});
+  ['styleMode','densityMode','fontMode','radiusMode','fileViewMode'].forEach(id=>$(id).addEventListener('change',()=>{currentAppearance.style_mode=$('styleMode').value;currentAppearance.density=$('densityMode').value;currentAppearance.font_size=$('fontMode').value;currentAppearance.radius=$('radiusMode').value;currentAppearance.file_view=$('fileViewMode').value;applyAppearance(currentAppearance)}));
+  $('saveAppearance').addEventListener('click',async()=>{const appearance={accent:$('accentHex').value,text_color:$('textColorHex').value,subtext_color:$('subtextColorHex').value,button_color:$('buttonColorHex').value,style_mode:$('styleMode').value,density:$('densityMode').value,font_size:$('fontMode').value,radius:$('radiusMode').value,file_view:$('fileViewMode').value};if(!['accent','text_color','subtext_color','button_color'].every(k=>/^#[0-9a-fA-F]{6}$/.test(appearance[k]))){showToast('Проверь все цвета (#RRGGBB)');return}const button=$('saveAppearance');button.disabled=true;button.textContent='Сохранение оформления…';try{const saved=await api('/api/settings/appearance',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(appearance)});applyAppearance(saved);showToast('Оформление сохранено на сервере')}catch(e){showToast(e.message)}finally{button.disabled=false;button.textContent='Сохранить оформление'}});
+  $('passwordForm').addEventListener('submit',async e=>{e.preventDefault();$('passwordMessage').textContent='';try{await api('/api/settings/password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({current_password:$('currentPassword').value,new_password:$('newPassword').value})});csrf=readCookie('mcs_csrf');$('passwordForm').reset();$('passwordMessage').textContent='Пароль изменён.';showToast('Пароль успешно изменён')}catch(err){$('passwordMessage').textContent=err.message}});
+  // Installable PWA: browser chrome disappears after adding this app to the home screen.
+  const standaloneMode = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if(standaloneMode) document.documentElement.classList.add('standalone-app');
+  let deferredInstallPrompt = null;
+  const installButton = $('installPwaBtn');
+  if(installButton){
+    window.addEventListener('beforeinstallprompt', event=>{event.preventDefault();deferredInstallPrompt=event;installButton.classList.remove('hidden')});
+    installButton.addEventListener('click',async()=>{if(!deferredInstallPrompt)return;deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;installButton.classList.add('hidden')});
+    if(standaloneMode) $('installPwaHelp').textContent='Приложение уже запущено в отдельном окне.';
+    else if(/iPhone|iPad|iPod/i.test(navigator.userAgent)) $('installPwaHelp').textContent='На iPhone используй Safari → Поделиться → На экран Домой. Затем запускай с новой иконки.';
+    else $('installPwaHelp').textContent='На Android установку также можно выполнить через меню браузера.';
+  }
+  if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(()=>{}))}
+  init();
+  let dashboardPollTimer=null;
+  function scheduleDashboardPoll(){clearTimeout(dashboardPollTimer);dashboardPollTimer=setTimeout(async()=>{if(currentPage==='dashboard'&&document.visibilityState==='visible')await loadDashboard();scheduleDashboardPoll()},20000)}
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&currentPage==='dashboard')loadDashboard()});
+  scheduleDashboardPoll();
+
+// ---- Personal dashboard widgets ------------------------------------------------
+(()=>{
+ const $id=id=>document.getElementById(id);
+ const WKEY='mcs.dashboard.widgets.v2',GKEY='mcs.dashboard.glass.v1',BKEY='mcs.dashboard.brand.v1';
+
+ let edit=false,holdTimer=null,dragWidget=null;
+ const canvas=$id('dashboardCanvas');
+ if(!canvas)return;
+ const getCfg=()=>{try{return JSON.parse(localStorage.getItem(WKEY)||'{}')}catch(_){return {}}};
+ const saveCfg=cfg=>localStorage.setItem(WKEY,JSON.stringify(cfg));
+ function widgetList(){return [...canvas.querySelectorAll('.dash-widget')]}
+ function syncOrder(){const cfg=getCfg();cfg.order=widgetList().map(w=>w.dataset.widgetId);delete cfg.sizes;delete cfg.hidden;saveCfg(cfg)}
+ function setEdit(on){edit=!!on;document.body.classList.toggle('dashboard-editing',edit);widgetList().forEach(w=>w.classList.toggle('edit-mode',edit));const b=$id('editDashboardWidgets');if(b)b.textContent=edit?'Готово':'Настроить расположение';const status=$id('dashboardEditStatus');if(status)status.textContent=edit?'Режим перемещения включён. Перейди в «Обзор» и перетаскивай карточки.':'Можно менять только порядок карточек. Размеры и состав фиксированы.';}
+ function applyLayout(){const cfg=getCfg();const all=widgetList();(cfg.order||[]).forEach(id=>{const el=all.find(w=>w.dataset.widgetId===id);if(el)canvas.appendChild(el)});widgetList().forEach(w=>{w.style.display='';w.style.removeProperty('--h');w.classList.remove('span-full','size-wide')});}
+ function makeCard(id,title,inner,w=2){const el=document.createElement('div');el.className='dash-widget';el.dataset.widgetId=id;el.dataset.widgetTitle=title;el.style.setProperty('--w',w);el.innerHTML=`<div class="card">${inner}</div>`;return el}
+ function renderWidget(type){
+  const now=new Date(),d=window.__mcsDashboard||{};
+  if(type==='clock'||type==='retro-clock'){const retro=type==='retro-clock';return `<div class="widget-clock"><div class="widget-face ${retro?'widget-retro':''}" data-live-clock>${now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:retro?'2-digit':undefined})}</div><div class="widget-sub">${now.toLocaleDateString([], {weekday:'long',day:'numeric',month:'long'})}</div></div>`}
+  if(type==='uptime')return `<div class="card-title">Время работы ПК</div><div class="widget-face" id="extraUptime">${$id('systemUptime')?.textContent||'—'}</div><div class="widget-sub">С момента запуска Windows</div>`;
+  if(type==='cpu')return `<div class="card-title"><img class="metric-image" src="/icons/ui/cpu.png" alt=""> Процессор</div><div class="widget-face" id="extraCpu">${$id('statCpu')?.textContent||'—'}</div><div class="progress"><span id="extraCpuBar"></span></div>`;
+  if(type==='ram')return `<div class="card-title"><img class="metric-image" src="/icons/ui/memory.png" alt=""> Оперативная память</div><div class="widget-face" id="extraRam">${$id('ramPercent')?.textContent||'—'}</div><div class="widget-sub" id="extraRamText">${$id('statRam')?.textContent||''}</div>`;
+  if(type==='network')return `<div class="card-title"><img class="metric-image" src="/icons/ui/wifi.png" alt=""> Сеть / Wi-Fi</div><div class="widget-face" id="extraNet">${$id('netRate')?.textContent||'—'}</div><div class="widget-sub" id="extraNetText">Скорость передачи данных</div>`;
+  if(type==='storage')return `<div class="card-title"><img class="metric-image" src="/icons/ui/hard-drive.png" alt=""> Хранилище</div><div class="widget-face" id="extraStorage">${$id('statTotal')?.textContent||'—'}</div><div class="widget-sub">Свободно: ${$id('statFree')?.textContent||'—'}</div>`;
+  if(type==='files')return `<div class="card-title"><img class="metric-image" src="/icons/ui/floppy-disk.png" alt=""> Файлов в облаке</div><div class="widget-face" id="extraFiles">${$id('statFiles')?.textContent||'—'}</div>`;
+  if(type==='power')return `<div class="card-title"><img class="metric-image" src="/icons/ui/cpu.png" alt=""> Энергопотребление ПК</div><div class="widget-face">Недоступно</div><div class="widget-sub">Точное потребление в ваттах требует аппаратного датчика или измерителя в розетке. Приложение не будет придумывать значение.</div>`;
+  if(type==='activity')return `<div class="card-title">Последние действия</div><div class="widget-sub">См. журнал операций ниже на главном экране.</div>`;
+  return '<div class="widget-sub">Виджет</div>';
+ }
+ function restoreAdded(){const cfg=getCfg();(cfg.added||[]).forEach(w=>{if(canvas.querySelector(`[data-widget-id="${w.id}"]`))return;const el=makeCard(w.id,w.title,renderWidget(w.type),w.type==='clock'||w.type==='retro-clock'?2:1);el.dataset.widgetType=w.type;canvas.appendChild(el)});applyLayout()}
+ // Fixed widget set: no adding/removing/resizing. Reorder by press-and-hold + drag.
+ // Ignore any legacy custom-added widgets; only the four built-in dashboard sections remain.
+ const builtInIds=new Set(['stats','monitor','usage','activity']);
+ const cfgNow=getCfg();
+ (cfgNow.added||[]).forEach(w=>{const el=canvas.querySelector(`[data-widget-id="${w.id}"]`);if(el)el.remove()});
+ delete cfgNow.added; delete cfgNow.sizes; delete cfgNow.hidden; saveCfg(cfgNow);
+ applyLayout();
+ widgetList().forEach(w=>{w.draggable=false;w.removeAttribute('draggable')});
+ function enableHoldReorder(container, selector, save){
+   if(!container||container.dataset.holdReorder==='1')return;
+   container.dataset.holdReorder='1';
+   let candidate=null, active=null, timer=null, startX=0, startY=0, pointerId=null;
+   const clear=()=>{clearTimeout(timer);timer=null;if(active){active.classList.remove('dragging','is-dragging');active.style.touchAction='';}candidate=null;active=null;pointerId=null};
+   container.addEventListener('pointerdown',e=>{
+     if(e.pointerType==='mouse'&&e.button!==0)return;
+     const item=e.target.closest(selector);if(!item||!container.contains(item))return;
+     if(e.target.closest('button,a,input,select,textarea,label'))return;
+     candidate=item;startX=e.clientX;startY=e.clientY;pointerId=e.pointerId;
+     timer=setTimeout(()=>{if(!candidate)return;active=candidate;active.classList.add('dragging','is-dragging');active.style.touchAction='none';try{active.setPointerCapture(pointerId)}catch(_){}},260);
+   });
+   container.addEventListener('pointermove',e=>{
+     if(!candidate||e.pointerId!==pointerId)return;
+     if(!active&&Math.hypot(e.clientX-startX,e.clientY-startY)>12){clearTimeout(timer);timer=null;candidate=null;return;}
+     if(!active)return;
+     e.preventDefault();
+     const under=document.elementFromPoint(e.clientX,e.clientY);
+     const target=under&&under.closest(selector);
+     if(!target||target===active||!container.contains(target))return;
+     const r=target.getBoundingClientRect();
+     const vertical=e.clientY<r.top+r.height/2;
+     const horizontal=e.clientX<r.left+r.width/2;
+     const before=container.classList.contains('resource-grid')?vertical:((r.width>r.height)?horizontal:vertical);
+     container.insertBefore(active,before?target:target.nextSibling);
+   },{passive:false});
+   const finish=e=>{if(e&&pointerId!==null&&e.pointerId!==pointerId)return;const didMove=!!active;if(didMove)save();clear()};
+   container.addEventListener('pointerup',finish);container.addEventListener('pointercancel',finish);container.addEventListener('lostpointercapture',finish);
+ }
+ // dashboard widget reordering disabled
+ const monitorGrid=$id('resourceGrid');
+ // monitor widget reordering disabled
+ widgetList().forEach(w=>w.draggable=false);
+ if(monitorGrid)monitorGrid.querySelectorAll('.resource-item').forEach(w=>w.draggable=false);
+ // Keep extra metric widgets synced to the server's dashboard values.
+ const originalFetch=window.fetch;window.fetch=function(...args){return originalFetch.apply(this,args).then(resp=>{try{const u=String(args[0]);if(u.includes('/api/dashboard'))resp.clone().json().then(d=>{window.__mcsDashboard=d;const set=(id,v)=>{const n=$id(id);if(n)n.textContent=v};set('extraCpu',Math.round(d.cpu||0)+'%');set('extraCpuBar','');const cb=$id('extraCpuBar');if(cb)cb.style.width=(d.cpu||0)+'%';set('extraRam',Math.round(d.ram_percent||0)+'%');set('extraRamText',`${(d.ram_used/1073741824||0).toFixed(1)} / ${(d.ram_total/1073741824||0).toFixed(1)} GB`);set('extraNet',`${d.net_down||0} ↓ / ${d.net_up||0} ↑`);set('extraStorage',d.storage?.total_label||$id('statTotal')?.textContent||'—');set('extraFiles',d.files??'—');set('extraUptime',$id('systemUptime')?.textContent||'—')}).catch(()=>{})}catch(_){}return resp})};
+ setInterval(()=>document.querySelectorAll('[data-live-clock]').forEach(n=>{const retro=n.classList.contains('widget-retro');n.textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:retro?'2-digit':undefined})}),1000);
+ // Shared server wallpaper: use a raw image body (not multipart) for consistent mobile browser behaviour.
+ // Local wallpaper storage restored from the legacy 0.5.2/0.5.3 implementation.
+ // No network request, server endpoint, CSRF check or cross-device sync is used here.
+ let wallpaperBusy=false;
+ const wallpaperStatus=$id('wallpaperStatus');
+ function setWallpaperStatus(message,state=''){
+   if(!wallpaperStatus)return;
+   wallpaperStatus.textContent=message;
+   if(state)wallpaperStatus.dataset.state=state;else delete wallpaperStatus.dataset.state;
+ }
+ function openWallpaperDB(){
+   return new Promise((resolve,reject)=>{
+     if(!window.indexedDB){reject(new Error('Браузер не поддерживает локальное хранилище обоев.'));return}
+     let request;
+     try{request=indexedDB.open('MyCloudServerPersonalization',1)}catch(err){reject(err);return}
+     request.onupgradeneeded=()=>{
+       const db=request.result;
+       if(!db.objectStoreNames.contains('assets'))db.createObjectStore('assets');
+     };
+     request.onsuccess=()=>resolve(request.result);
+     request.onerror=()=>reject(request.error||new Error('Не удалось открыть хранилище обоев.'));
+     request.onblocked=()=>reject(new Error('Хранилище обоев занято другой вкладкой. Закрой старые вкладки и повтори.'));
+   });
+ }
+ function applyLocalWallpaper(dataUrl){
+   if(typeof dataUrl!=='string'||!dataUrl.startsWith('data:image/'))throw new Error('В локальном хранилище найден некорректный файл обоев.');
+   document.documentElement.style.setProperty('--mcs-wallpaper-image',`url("${dataUrl}")`);
+   document.documentElement.classList.add('wallpaper-active');
+   document.body.classList.add('wallpaper-active');
+ }
+ function clearLocalWallpaper(){
+   document.documentElement.style.removeProperty('--mcs-wallpaper-image');
+   document.body.classList.remove('wallpaper-active');
+   document.documentElement.classList.remove('wallpaper-active');
+ }
+ async function loadWallpaper(){
+   let db;
+   try{
+     db=await openWallpaperDB();
+     const value=await new Promise((resolve,reject)=>{
+       const tx=db.transaction('assets','readonly'),req=tx.objectStore('assets').get('wallpaper');
+       req.onsuccess=()=>resolve(req.result||null);
+       req.onerror=()=>reject(req.error||new Error('Не удалось прочитать обои.'));
+       tx.onabort=()=>reject(tx.error||new Error('Чтение обоев отменено.'));
+     });
+     if(value)applyLocalWallpaper(value);
+     else clearLocalWallpaper();
+     setWallpaperStatus(value?'Обои сохранены на этом устройстве.':'На этом устройстве обои ещё не выбраны.','success');
+   }catch(err){
+     console.error('Local wallpaper read failed:',err);
+     setWallpaperStatus(err.message||'Не удалось загрузить локальные обои.','error');
+   }finally{if(db)db.close()}
+ }
+ async function saveLocalWallpaper(dataUrl){
+   const db=await openWallpaperDB();
+   try{
+     await new Promise((resolve,reject)=>{
+       const tx=db.transaction('assets','readwrite');
+       tx.objectStore('assets').put(dataUrl,'wallpaper');
+       tx.oncomplete=resolve;
+       tx.onerror=()=>reject(tx.error||new Error('Не удалось сохранить обои на этом устройстве.'));
+       tx.onabort=()=>reject(tx.error||new Error('Сохранение обоев было отменено.'));
+     });
+   }finally{db.close()}
+ }
+ $id('wallpaperFile')?.addEventListener('change',async e=>{
+   const input=e.target,file=input.files?.[0];if(!file||wallpaperBusy)return;
+   wallpaperBusy=true;input.disabled=true;
+   setWallpaperStatus('Читаю исходную фотографию…','loading');
+   try{
+     if(!file.type||!file.type.startsWith('image/'))
+       throw new Error('Выбери файл изображения: JPG, PNG или WebP.');
+     if(file.size<=0)throw new Error('Выбранный файл пустой.');
+     if(file.size>25*1024*1024)throw new Error('Фотография больше 25 МБ. Выбери файл поменьше.');
+     /* Direct upload: no Canvas, no File constructor, no Blob URL, no preview
+        image decode. Read the original browser File directly and store its data URL. */
+     const dataUrl=await new Promise((resolve,reject)=>{
+       const reader=new FileReader();
+       reader.onload=()=>resolve(String(reader.result||''));
+       reader.onerror=()=>reject(reader.error||new Error('Браузер не смог прочитать выбранный файл.'));
+       reader.onabort=()=>reject(new Error('Чтение фотографии было прервано.'));
+       reader.readAsDataURL(file);
+     });
+     if(!dataUrl.startsWith('data:image/'))throw new Error('Браузер вернул некорректное изображение.');
+     setWallpaperStatus('Сохраняю обои в браузере этого устройства…','loading');
+     await saveLocalWallpaper(dataUrl);
+     applyLocalWallpaper(dataUrl);
+     setWallpaperStatus('Готово! Обои сохранены на этом устройстве.','success');
+     showToast('Обои сохранены на этом устройстве.');
+   }catch(err){
+     console.error('Direct wallpaper upload failed:',err);
+     const message=err&&err.message?err.message:'Не удалось сохранить обои. Проверь свободное место в браузере.';
+     setWallpaperStatus(message,'error');
+     showToast(message);
+   }finally{
+     input.disabled=false;wallpaperBusy=false;
+   }
+ });
+ $id('removeWallpaper')?.addEventListener('click',async()=>{
+   if(wallpaperBusy)return;
+   let db;
+   try{
+     db=await openWallpaperDB();
+     await new Promise((resolve,reject)=>{
+       const tx=db.transaction('assets','readwrite');tx.objectStore('assets').delete('wallpaper');
+       tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||new Error('Не удалось удалить локальные обои.'));
+       tx.onabort=()=>reject(tx.error||new Error('Удаление обоев отменено.'));
+     });
+     clearLocalWallpaper();setWallpaperStatus('Обои удалены с этого устройства.','success');showToast('Локальные обои удалены.');
+   }catch(err){setWallpaperStatus(err.message||'Не удалось удалить обои.','error');showToast(err.message||'Не удалось удалить обои')}
+   finally{if(db)db.close()}
+ });
+ loadWallpaper();
+ const glass=$id('glassAmount'),glassVal=$id('glassAmountValue');function setGlass(v){const n=Math.max(15,Math.min(95,Number(v)||72));const alpha=.95-((n-15)/80)*.72;document.documentElement.style.setProperty('--widget-glass',alpha.toFixed(2));document.documentElement.style.setProperty('--widget-blur',Math.round(2+((95-n)/80)*22)+'px');if(glassVal)glassVal.textContent=n+'%';localStorage.setItem(GKEY,String(n))}
+ if(glass){glass.value=localStorage.getItem(GKEY)||'72';setGlass(glass.value);glass.addEventListener('input',()=>setGlass(glass.value))}
+ const brandPalette=[
+  {name:'Фиолетовый',color:'#A78BFA'},{name:'Красный',color:'#F87171'},
+  {name:'Оранжевый',color:'#FB923C'},{name:'Белый',color:'#F8FAFC'},
+  {name:'Синий',color:'#60A5FA'},{name:'Зелёный',color:'#86EFAC'}
+ ];
+ function brandSvg(color,styleIndex){
+   const backgrounds=[
+     '<rect width="100" height="100" rx="23" fill="#08080B"/>',
+     '<circle cx="50" cy="50" r="49" fill="#17171D"/>',
+     '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#24242E"/><stop offset="1" stop-color="'+color+'" stop-opacity=".65"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#g)"/>',
+     '<rect x="3" y="3" width="94" height="94" rx="12" fill="'+color+'"/>',
+     '<rect width="100" height="100" rx="50" fill="#08080B"/><circle cx="50" cy="50" r="44" fill="none" stroke="'+color+'" stroke-width="3"/>'
+   ];
+   const cloudFill=styleIndex===3?'#08080B':color;
+   const arrow=styleIndex===3?'#FFFFFF':(styleIndex===4?color:'#08080B');
+   const cloudPath='M22 68a18 18 0 0 1 4-36 27 27 0 0 1 50 6 16 16 0 0 1 3 31H22Z';
+   const cloud=styleIndex===4?`<path d="${cloudPath}" fill="none" stroke="${color}" stroke-width="7" stroke-linejoin="round"/>`:`<path d="${cloudPath}" fill="${cloudFill}"/>`;
+   const stroke=styleIndex===4?color:arrow;
+   const mark=`<path d="M50 72V43m-12 12 12-13 12 13" fill="none" stroke="${stroke}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`;
+   return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${backgrounds[styleIndex]}${cloud}${mark}</svg>`);
+ }
+ function applyBrand(src){document.querySelectorAll('.brand-icon-img,#brandPreviewIcon').forEach(img=>img.src=src);const fav=$id('appFavicon');if(fav)fav.href=src;const apple=$id('appAppleTouchIcon');if(apple)apple.href=src;localStorage.setItem(BKEY,src);}
+ const gallery=$id('brandGalleryModal'),galleryGrid=$id('brandGalleryGrid');
+ const brandStyleNames=['Квадрат','Круг','Градиент','Цветной фон','Контур'];
+ brandPalette.forEach((tone,toneIndex)=>{for(let styleIndex=0;styleIndex<5;styleIndex++){
+   const src=brandSvg(tone.color,styleIndex),button=document.createElement('button');button.type='button';button.className='brand-choice';
+   const img=document.createElement('img');img.src=src;img.alt='';const label=document.createElement('span');label.textContent=`${tone.name} · ${brandStyleNames[styleIndex]}`;
+   button.append(img,label);button.addEventListener('click',()=>{applyBrand(src);gallery.classList.add('hidden');showToast('Иконка приложения изменена')});galleryGrid.appendChild(button);
+ }});
+ $id('openBrandGallery')?.addEventListener('click',()=>gallery.classList.remove('hidden'));
+ $id('closeBrandGallery')?.addEventListener('click',()=>gallery.classList.add('hidden'));
+ gallery?.addEventListener('click',e=>{if(e.target===gallery)gallery.classList.add('hidden')});
+ const savedBrand=localStorage.getItem(BKEY);if(savedBrand)document.querySelectorAll('.brand-icon-img,#brandPreviewIcon').forEach(img=>img.src=savedBrand);
+ $id('customBrandIcon')?.addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;if(f.size>512*1024){alert('Иконка должна быть меньше 512 КБ.');return}const r=new FileReader();r.onload=()=>applyBrand(r.result);r.readAsDataURL(f)});
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+TEST REPORT 0.4.0
+
+Automated checks performed in the build environment:
+- Python compile: desktop.py and cloud_server.py — passed.
+- Login through TestClient — passed.
+- Chunked upload single-part — passed; output file bytes matched.
+- Remote /api/setup request with public Host header — rejected with HTTP 403.
+- Cloudflare Tunnel process launch and real custom-domain DNS route — not testable without the user's Cloudflare account, domain, and Windows machine.
+- Windows GUI and real mobile HTTPS access — require user verification.

@@ -1,0 +1,8 @@
+My Cloud Server 0.6.4 — Mobile Dashboard Layout
+
+- On mobile only, the detailed storage widget, storage usage and recent activity
+  expand across the full dashboard width to avoid empty half-row gaps.
+- The Wi-Fi summary tile now has a companion connection-status tile, keeping
+  the mobile summary grid balanced without changing desktop layout.
+- Desktop dashboard column spans and layout are unchanged.
+- All existing 0.6.3 and earlier features are preserved.

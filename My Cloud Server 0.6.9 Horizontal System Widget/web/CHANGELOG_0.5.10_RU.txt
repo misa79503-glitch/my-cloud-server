@@ -1,0 +1,8 @@
+My Cloud Server 0.5.10 — Direct Wallpaper Upload
+
+- Removed Canvas conversion, temporary File wrappers, Blob URL preview and preview image decoding.
+- Wallpaper upload now reads the original selected browser File directly with FileReader.readAsDataURL.
+- Saves the original image data URL to the existing IndexedDB store/key.
+- Applies the wallpaper using the existing legacy body background implementation.
+- Keeps cover / centered crop so the image is not distorted and excess edges are cropped.
+- Preserves 0.5.9 web asset path discovery.

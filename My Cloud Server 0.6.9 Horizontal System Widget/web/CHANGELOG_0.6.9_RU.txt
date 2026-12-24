@@ -1,0 +1,6 @@
+My Cloud Server 0.6.9 — Horizontal System Widget Fix
+
+- Mobile only: System Information now spans the full dashboard width (both columns).
+- Reverted the previous extra vertical height; the card returns to its natural height.
+- Widget rearrangement remains disabled.
+- Desktop layout remains unchanged.

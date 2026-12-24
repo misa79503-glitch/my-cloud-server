@@ -1,0 +1,9 @@
+My Cloud Server 0.5.8 — Legacy Wallpaper Restore
+
+- Restored the original 0.5.4 wallpaper preparation flow from the legacy branch.
+- Restored the original FileReader -> data URL -> IndexedDB save path.
+- Restored direct document.body.style.backgroundImage application.
+- Removed the experimental Canvas-only data URL upload path and custom pseudo-layer.
+- Kept the same IndexedDB database/store/key for backward compatibility.
+- Changed wallpaper sizing to cover: centered crop, no stretching.
+- Fixed a critical JavaScript declaration issue in the newer preparation path: await was used inside a non-async function, preventing the script from parsing.

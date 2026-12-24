@@ -1,0 +1,11 @@
+# Core web server and multipart file uploads
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9
+
+# Windows/system monitoring
+psutil>=5.9.8
+
+# Image thumbnails and embedded music cover extraction
+Pillow>=10.3.0
+mutagen>=1.47.0

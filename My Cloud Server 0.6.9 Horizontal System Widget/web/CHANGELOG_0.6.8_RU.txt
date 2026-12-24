@@ -1,0 +1,8 @@
+My Cloud Server 0.6.8 — Fixed Dashboard
+
+- Disabled long-press and pointer-based rearrangement of dashboard widgets.
+- Disabled legacy drag-and-drop ordering of system monitor tiles.
+- Removed the grab cursor affordance.
+- Mobile only: system information panel keeps its half-width position and expands
+  vertically to a minimum of 340px, with its information distributed through the card.
+- Desktop layout and file drag-and-drop upload remain unchanged.

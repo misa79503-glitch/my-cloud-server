@@ -1,0 +1,12 @@
+My Cloud Server 0.5.12 — Wallpaper Layer Fix
+
+Root cause found in 0.5.11:
+A later global `body { background: ... }` shorthand reset the inline body
+background-image after the wallpaper rules, so upload succeeded but image was hidden.
+
+Fix:
+- Wallpaper is now stored as a CSS custom property on <html>.
+- A dedicated fixed body::before layer renders it behind the application.
+- The final wallpaper CSS override is placed after all theme and body background rules.
+- The layer uses cover / center / no-repeat, preserving aspect ratio and cropping excess edges.
+- IndexedDB storage and direct FileReader upload are unchanged.

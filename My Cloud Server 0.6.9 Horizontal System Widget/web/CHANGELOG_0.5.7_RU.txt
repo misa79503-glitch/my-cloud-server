@@ -1,0 +1,8 @@
+My Cloud Server 0.5.7 — Wallpaper Upload Compatibility Fix
+
+- Removed the temporary File/Blob URL conversion path that could fail on Android browsers.
+- Wallpaper preparation now exports a validated JPEG data URL directly from Canvas.
+- Validates the prepared image before saving it to IndexedDB.
+- Keeps the existing IndexedDB database and key for compatibility with saved wallpapers.
+- Applies the wallpaper through both CSS custom property and body background fallback.
+- Uses cover / center / no-repeat so the source is not distorted and excess edges are cropped.

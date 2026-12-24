@@ -1,0 +1,8 @@
+My Cloud Server 0.5.11 — Wallpaper Display Fix
+
+- Fixed wallpaper visibility: the global html background was opaque and could cover the body background image.
+- Toggles wallpaper-active on both html and body.
+- Makes the html background transparent while wallpaper is active.
+- Keeps body background image, cover, centered crop and no-repeat.
+- Keeps direct FileReader upload and the existing IndexedDB storage from 0.5.10.
+- No longer clears the file input immediately after upload.

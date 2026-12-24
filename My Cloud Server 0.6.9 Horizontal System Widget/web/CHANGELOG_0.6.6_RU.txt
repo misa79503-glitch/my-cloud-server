@@ -1,0 +1,9 @@
+My Cloud Server 0.6.6 — Strong Mobile Grid Fix
+
+- Reworked mobile dashboard placement for network-detail and trash-overview.
+- Added runtime responsive placement with important inline grid-column values on
+  narrow screens; restores original desktop styles when the viewport widens.
+- Network traffic now spans the full mobile row.
+- Recycle bin now spans the full mobile row and has a 260px minimum height.
+- Storage detail, usage and activity retain full-width mobile placement.
+- Desktop layout remains unchanged.

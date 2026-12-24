@@ -1,0 +1,7 @@
+TEST REPORT 0.3.6
+
+- Python compile: desktop.py and cloud_server.py — passed.
+- Dashboard metric fields and responsive monitoring panel — source-level checked.
+- File-kind classification extended for disk images and archives.
+- Existing image thumbnail and embedded audio artwork pipeline retained.
+- Live Windows GPU/network readings and browser rendering require verification on the user's PC.

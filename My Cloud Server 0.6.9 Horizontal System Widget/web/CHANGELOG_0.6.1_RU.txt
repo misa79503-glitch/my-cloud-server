@@ -1,0 +1,9 @@
+My Cloud Server 0.6.1 — Dashboard Plus
+
+- Expanded the Overview dashboard with server status, CPU, RAM, GPU, network traffic,
+  uptime, boot time, file count and detailed storage widgets.
+- All new values use the existing authenticated /api/dashboard response.
+- Added responsive grid behavior for desktop, tablet and phone.
+- Dashboard cards now use the same matte theme surface as the Overview header and
+  account header, instead of a separate near-black fill.
+- Existing 0.6.0 recycle bin, disk health and session/security features are preserved.

@@ -1,0 +1,8 @@
+My Cloud Server 0.5.14 — Compact System Tiles
+
+- Removed the separate full-width “Мониторинг системы” section from the dashboard.
+- Added CPU, RAM and Network/Wi-Fi as regular summary tiles beside storage/files tiles.
+- Kept the same stat-card visual style, layout and responsive two-column mobile grid.
+- Kept existing metric IDs so live CPU/RAM/network updates continue to work.
+- Removed the obsolete mobile layout rule for the deleted monitor panel.
+- Preserved storage, wallpaper, settings, and other dashboard sections.

@@ -1,0 +1,7 @@
+My Cloud Server 0.6.5 — Mobile Spacing Fix
+
+- Mobile only: network traffic widget spans the full row, matching system information.
+- Mobile only: recycle-bin widget spans the full row and has a taller 220px minimum
+  panel with a larger preview area to use the available vertical space.
+- Desktop layout remains unchanged.
+- All existing 0.6.4 and earlier functionality is preserved.

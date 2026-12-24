@@ -1,0 +1,22 @@
+My Cloud Server 0.6.0 — отчёт проверок
+
+Выполнено:
+- Python compile для cloud_server.py, desktop.py, config_store.py, branding.py.
+- JavaScript syntax check для inline scripts web/index.html.
+- Smoke test перемещения файла в корзину и создания метаданных.
+- Smoke test автоматической очистки элемента старше 10 дней.
+- Smoke test регистрации и обновления активности сессии.
+- Smoke test endpoint состояния дисков на временном каталоге.
+- Проверка блокировки прямого доступа к .mcs_trash через обычный файловый API.
+- Проверка наличия API маршрутов: /api/trash, /api/trash/restore, /api/trash/delete,
+  /api/trash/empty, /api/storage/health, /api/sessions, /api/sessions/revoke,
+  /api/sessions/revoke-all.
+
+Ограничения:
+- Не выполнен физический тест на компьютере пользователя и телефоне.
+- SMART не считается проверенным, если smartctl не установлен.
+- Windows Get-PhysicalDisk может не показывать все типы накопителей/контроллеров.
+- Защита от перебора хранит счётчики в памяти процесса: перезапуск сервера сбрасывает
+  временное окно блокировки.
+- Общие права чтения файлов сохранены; отдельные ACL на каждый файл в этой версии
+  не вводились, чтобы не менять существующую модель общего домашнего облака.

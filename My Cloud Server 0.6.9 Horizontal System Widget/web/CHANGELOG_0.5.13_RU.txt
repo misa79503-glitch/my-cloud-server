@@ -1,0 +1,6 @@
+My Cloud Server 0.5.13 — Matte Monitoring Glass
+
+- Matched monitoring cards to the smooth frosted Liquid Glass surface used by the sidebar.
+- Removed the dotted/radial grain overlay from dashboard monitoring cards and resource tiles.
+- Uses the existing --widget-glass and --widget-blur variables controlled by Glass Transparency.
+- Preserved wallpaper rendering, upload/storage, dashboard layout and drag-to-reorder behavior.

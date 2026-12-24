@@ -1,0 +1,7 @@
+My Cloud Server 0.6.7 — Final Mobile Gap Fix
+
+- Mobile only: System Information widget now spans the full row, removing the
+  remaining empty half-row beside it.
+- Added system-detail to both runtime mobile layout enforcement and CSS fallback.
+- Desktop layout remains unchanged.
+- All 0.6.6 and earlier features are preserved.

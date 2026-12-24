@@ -1,0 +1,27 @@
+My Cloud Server 0.6.0 — Home Protection
+
+Shared Recycle Bin
+- Deleted files and empty folders are moved to a hidden .mcs_trash directory on the same storage root.
+- One shared recycle bin is visible to every signed-in account.
+- Restore preserves the original relative path and uploader ownership.
+- Items are automatically purged after 10 days by startup housekeeping and a six-hour cleanup worker.
+- Permanent deletion and empty-bin actions are administrator-only.
+- Internal trash storage is hidden from normal listings and blocked from direct path access.
+
+Disk Health
+- Added per-storage-root availability and capacity checks.
+- Warns when free space falls below 5 GB or 5 percent.
+- On supported Windows systems, queries Get-PhysicalDisk for physical disk health and operational status.
+- Reports whether smartctl is installed; SMART is not claimed as checked when the utility is unavailable.
+
+Security
+- Login throttling applies to both client IP and IP/account pair: 8 failures per 10-minute window.
+- Added persistent session registry with device/browser, IP, creation and last-seen timestamps.
+- Users can view and revoke their own sessions; administrators can view all sessions.
+- Added one-action sign-out of all sessions for the current account.
+- Existing owner-based delete restrictions remain in place.
+
+Notes
+- Trash remains on the same physical disk as the original data; it does not require a second drive.
+- Empty folders can be moved to trash. Non-empty folders must have their contents moved to trash first.
+- The current shared cloud model still permits signed-in users to browse/download shared files; granular read permissions are not introduced in this release.

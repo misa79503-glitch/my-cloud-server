@@ -1,0 +1,10 @@
+My Cloud Server 0.6.3 — Mobile Layout Fix
+
+- The top summary widget group now has 8 tiles: storage total, free, file count,
+  used, CPU, RAM, network and GPU. This keeps the count even on mobile.
+- The GPU tile uses the existing dashboard API GPU metrics and displays N/A when
+  the driver/tool does not expose them.
+- Recycle Bin now follows the saved Settings > File display preference.
+  Cards mode uses responsive cards on mobile and desktop; List mode remains a table.
+- Added field labels, wrapping and touch-friendly action buttons to recycle-bin cards.
+- Existing 0.6.2/0.6.1/0.6.0 features are preserved.
